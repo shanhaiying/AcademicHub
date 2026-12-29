@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academic Hub · 图论与组合数学研究导航</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231f5ab8'/><stop offset='1' stop-color='%237c4dff'/></linearGradient></defs><rect x='2' y='2' width='28' height='28' rx='8' fill='url(%23g)'/><g stroke='%23fff' stroke-width='1.8'><circle cx='11' cy='11' r='2.6' fill='%23fff'/><circle cx='21' cy='11' r='2.6' fill='%23fff'/><circle cx='16' cy='22' r='2.6' fill='%23fff'/><path d='M11 11 L21 11 M11 11 L16 22 M21 11 L16 22' fill='none'/></g></svg>">
+<style>
+  :root{
+    --bg:#f3f5f9; --card:#ffffff; --card-hover:#eef2f9; --text:#1c2733; --sub:#5a6a7e; --faint:#8b98a9;
+    --accent:#1f5ab8; --accent-strong:#173f85; --accent-soft:#e8effc; --accent-border:#c7d8f3;
+    --border:#e1e7f0; --shadow:0 1px 2px rgba(25,45,80,.04),0 8px 24px rgba(25,45,80,.07);
+    --gold-bg:#f7eccb; --gold-tx:#7a5a10; --gold-bd:#e3cf96;
+    --blue-bg:#e3ecfc; --blue-tx:#1f5ab8; --blue-bd:#c3d6f5;
+    --teal-bg:#dcf3ef; --teal-tx:#0e7a6b; --teal-bd:#b4e2da;
+    --green-bg:#e4f2e4; --green-tx:#2f7d3a; --green-bd:#c3e2c6;
+    --slate-bg:#e8edf4; --slate-tx:#52617a; --slate-bd:#cfd9e6;
+    --gray-bg:#edeef1; --gray-tx:#6b707c; --gray-bd:#d8dbe0;
+  }
+  [data-theme="dark"]{
+    --bg:#0e141c; --card:#161d29; --card-hover:#1d2736; --text:#e7ecf4; --sub:#93a1b5; --faint:#67758a;
+    --accent:#5e90ff; --accent-strong:#7fa6ff; --accent-soft:#18233a; --accent-border:#2b3c5c;
+    --border:#253044; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.4);
+    --gold-bg:#3a2f16; --gold-tx:#e6c878; --gold-bd:#6b5520;
+    --blue-bg:#1a2740; --blue-tx:#7fa6ff; --blue-bd:#2b3f66;
+    --teal-bg:#15332f; --teal-tx:#5fd0bd; --teal-bd:#21504a;
+    --green-bg:#17331a; --green-tx:#74c77f; --green-bd:#26502c;
+    --slate-bg:#1d2733; --slate-tx:#9fb0c4; --slate-bd:#33405a;
+    --gray-bg:#232833; --gray-tx:#a7adb8; --gray-bd:#3a4150;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+       min-height:100vh;transition:background .3s,color .3s;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1240px;margin:0 auto;padding:20px 22px 60px}
+
+  /* ---------- 头部 ---------- */
+  header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .brand{display:flex;align-items:center;gap:13px}
+  .brand svg{width:44px;height:44px;flex-shrink:0;filter:drop-shadow(0 2px 5px rgba(31,90,184,.25))}
+  .brand h1{font-family:Georgia,"Times New Roman","Songti SC",SimSun,serif;font-size:22px;font-weight:700;letter-spacing:.3px}
+  .brand p{font-size:12px;color:var(--sub);margin-top:2px;letter-spacing:.5px}
+  .right{display:flex;align-items:center;gap:14px}
+  .clock{text-align:right}
+  .clock .time{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;color:var(--text)}
+  .clock .date{font-size:12px;color:var(--sub)}
+  #themeBtn{background:var(--accent-soft);border:1px solid var(--accent-border);color:var(--text);padding:7px 14px;border-radius:9px;
+            cursor:pointer;font-size:13px;font-family:inherit;transition:opacity .15s,transform .15s}
+  #themeBtn:hover{opacity:.85;transform:translateY(-1px)}
+
+  /* ---------- 工具栏 ---------- */
+  .toolbar{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 0 10px;
+           border-bottom:1px solid var(--border);margin-bottom:8px}
+  .search{display:flex;gap:8px;background:var(--card);border:1.5px solid var(--border);border-radius:12px;
+          padding:7px 9px;align-items:center;margin-bottom:12px;transition:border-color .2s,box-shadow .2s}
+  .search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .search select{border:1px solid transparent;background:var(--accent-soft);color:var(--text);font-size:13px;padding:7px 9px;
+                 border-radius:8px;outline:none;cursor:pointer;font-family:inherit;flex-shrink:0}
+  .search select:focus{border-color:var(--accent)}
+  .search input{flex:1;border:none;outline:none;background:transparent;color:var(--text);
+                font-size:15px;padding:7px 3px;font-family:inherit}
+  .search input::placeholder{color:var(--faint)}
+  .search button{border:none;background:var(--accent);color:#fff;font-size:14px;padding:8px 20px;border-radius:9px;
+                 cursor:pointer;font-family:inherit;font-weight:600;flex-shrink:0;transition:background .15s}
+  .search button:hover{background:var(--accent-strong)}
+  .tabs{display:flex;gap:7px;flex-wrap:wrap}
+  .tab{border:1px solid var(--border);background:var(--card);color:var(--sub);padding:8px 15px;border-radius:10px;
+       cursor:pointer;font-size:13.5px;font-family:inherit;transition:all .15s}
+  .tab:hover{color:var(--text);border-color:var(--accent-border);background:var(--card-hover)}
+  .tab.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;box-shadow:0 3px 10px rgba(31,90,184,.25)}
+
+  /* ---------- 面板 ---------- */
+  .panel{display:none;animation:fade .18s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .legend{background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:12px;
+          padding:12px 16px;margin:6px 0 8px;font-size:12.5px;line-height:1.7;color:var(--sub)}
+  .legend .lt{font-weight:700;color:var(--text);margin-bottom:4px}
+  .legend b{color:var(--text);font-weight:600}
+  .legend .tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:6px;margin:0 3px 0 1px;vertical-align:1px}
+  .legend .tag.t-s{background:var(--gold-bg);color:var(--gold-tx)}
+  .legend .tag.t-a{background:var(--blue-bg);color:var(--blue-tx)}
+  .legend .tag.t-am{background:var(--teal-bg);color:var(--teal-tx)}
+  .legend .tag.t-b{background:var(--green-bg);color:var(--green-tx)}
+  .legend .tag.t-c{background:var(--slate-bg);color:var(--slate-tx)}
+  .legend .tag.t-d{background:var(--gray-bg);color:var(--gray-tx)}
+
+  .group-title{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--sub);
+               margin:22px 0 10px;letter-spacing:.4px}
+  .group-title .icon{font-size:15px}
+  .group-title::after{content:"";flex:1;height:1px;background:var(--border)}
+  .group-title .cnt{font-weight:600;color:var(--faint);font-size:11px;letter-spacing:0}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+  .tile{display:flex;align-items:stretch;gap:10px;background:var(--card);border:1px solid var(--border);
+        border-radius:12px;padding:10px 12px;transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
+  .tile:hover{transform:translateY(-2px);background:var(--card-hover);border-color:var(--accent-border);box-shadow:var(--shadow)}
+  .tile .tmain{display:flex;gap:10px;flex:1;align-items:center;min-width:0;text-decoration:none;color:inherit}
+  .tile .ti{font-size:19px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+            background:var(--accent-soft);border-radius:9px;flex-shrink:0}
+  .tile .tt{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .tile .tn{font-size:14px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tile .td{font-size:11.5px;color:var(--sub);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tile .side{display:flex;flex-direction:column;justify-content:center;gap:6px;align-items:flex-end;flex-shrink:0;max-width:72px}
+  .tile .sub{font-size:11px;padding:3px 9px;border:1px solid var(--accent-border);color:var(--accent);border-radius:7px;
+             text-decoration:none;white-space:nowrap;transition:background .15s}
+  .tile .sub:hover{background:var(--accent-soft)}
+  .badges{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  .badge{font-size:10px;line-height:1;padding:3px 6px;border-radius:6px;font-weight:700;letter-spacing:.3px}
+  .badge.t-s{background:var(--gold-bg);color:var(--gold-tx);border:1px solid var(--gold-bd)}
+  .badge.t-a{background:var(--blue-bg);color:var(--blue-tx);border:1px solid var(--blue-bd)}
+  .badge.t-am{background:var(--teal-bg);color:var(--teal-tx);border:1px solid var(--teal-bd)}
+  .badge.t-b{background:var(--green-bg);color:var(--green-tx);border:1px solid var(--green-bd)}
+  .badge.t-c{background:var(--slate-bg);color:var(--slate-tx);border:1px solid var(--slate-bd)}
+  .badge.t-d{background:var(--gray-bg);color:var(--gray-tx);border:1px solid var(--gray-bd)}
+  .badge.rt{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border);font-weight:600}
+
+  footer{margin-top:40px;text-align:center;font-size:12px;color:var(--faint);line-height:1.9}
+  footer .hint{margin-bottom:4px}
+  footer a{color:var(--sub);text-decoration:none;border-bottom:1px dotted var(--border)}
+  footer a:hover{color:var(--accent)}
+
+  @media(max-width:680px){
+    .clock{display:none}
+    .search{flex-wrap:wrap}
+    .search input{min-width:100%}
+    .grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:440px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f5ab8"/><stop offset="1" stop-color="#7c4dff"/></linearGradient></defs>
+        <rect x="2" y="2" width="28" height="28" rx="8" fill="url(#lg)"/>
+        <g stroke="#fff" stroke-width="1.8"><circle cx="11" cy="11" r="2.6" fill="#fff"/><circle cx="21" cy="11" r="2.6" fill="#fff"/><circle cx="16" cy="22" r="2.6" fill="#fff"/><path d="M11 11 L21 11 M11 11 L16 22 M21 11 L16 22" fill="none"/></g>
+      </svg>
+      <div>
+        <h1>Academic Hub</h1>
+        <p>图论 · 组合数学 · 最优化 — 研究导航</p>
+      </div>
+    </div>
+    <div class="right">
+      <div class="clock">
+        <div class="time" id="time">--:--:--</div>
+        <div class="date" id="date">----</div>
+      </div>
+      <button id="themeBtn" onclick="toggleTheme()">🌙 深色</button>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <form class="search" id="searchForm">
+      <select id="engine">
+        <option value="scholar">📚 谷歌学术</option>
+        <option value="arxiv">📄 arXiv</option>
+        <option value="zbmath">🧮 zbMATH</option>
+        <option value="semantic">🧠 Semantic Scholar</option>
+        <option value="crossref">📇 Crossref</option>
+        <option value="openalex">🔬 OpenAlex</option>
+        <option value="google">🌐 Google</option>
+        <option value="bing">🅱 Bing</option>
+      </select>
+      <input id="q" type="text" placeholder="搜索论文、关键词、DOI…（/ 聚焦，Esc 取消）" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+    <div class="tabs" id="tabs"></div>
+  </div>
+
+  <main id="panels"></main>
+
+  <footer>
+    <p class="hint">浏览器原生新标签页 (Ctrl+T) 不受影响 · 本页可设为浏览器启动页与主页按钮 · 修改链接后刷新即生效</p>
+    <p>期刊分层参考《图论与组合数学期刊投稿指南（2026 核查版）》 · 更新于 2026-08-28</p>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+ * 研究导航数据 —— 在这里增删改
+ * 结构：
+ * tabs = [
+ *   { icon, title, note?, groups:[
+ *       { icon, name, items:[
+ *           { icon, name, desc?, url,
+ *             badges?:[{t:"S", c:"t-s"}],   // 徽标（期刊层级 / 路线）
+ *             sub?:{label?, url}            // 次级链接（如投稿入口）
+ *           },
+ *       ]},
+ *   ]},
+ * ]
+ * ============================================================ */
+const tabs = [
+  { icon:"🏫", title:"同济大学", groups:[
+    { icon:"🏫", name:"校 · 学院门户", items:[
+      { icon:"🏫", name:"同济大学官网", desc:"学校主门户·新闻/办事/招生", url:"https://www.tongji.edu.cn" },
+      { icon:"🧮", name:"数学科学学院", desc:"学院官网·A类数学学科", url:"https://math.tongji.edu.cn" },
+      { icon:"📐", name:"运筹与组合教研室", desc:"图论·组合·运筹教研室", url:"https://math.tongji.edu.cn/szdw2/ajys/ycyzhjys.htm" },
+      { icon:"🎓", name:"研究生招生", desc:"同济研招信息平台", url:"https://yz.tongji.edu.cn" },
+      { icon:"🧬", name:"本科招生", desc:"本科招生网", url:"https://bkzs.tongji.edu.cn" },
+    ]},
+    { icon:"🗂️", name:"一网通办 · 办事大厅", items:[
+      { icon:"🗂️", name:"一网通办", desc:"all · 线上办事大厅·校园卡/成绩单/审批", url:"https://all.tongji.edu.cn" },
+      { icon:"👤", name:"个人门户", desc:"myportal · 综合服务门户·系统集成", url:"https://myportal.tongji.edu.cn" },
+      { icon:"🆔", name:"信息门户", desc:"urp · 统一身份认证/新门户", url:"https://urp.tongji.edu.cn" },
+      { icon:"☁️", name:"同心云", desc:"yun · 智慧校园·移动办公/协同", url:"https://yun.tongji.edu.cn" },
+    ]},
+    { icon:"🎓", name:"教学 · 教务", items:[
+      { icon:"📅", name:"教务系统", desc:"1 · 选课/成绩/课表/校历", url:"https://1.tongji.edu.cn" },
+      { icon:"📖", name:"信息公开·校历", desc:"xxgk · 各学年校历/校务公开", url:"https://xxgk.tongji.edu.cn" },
+      { icon:"🎥", name:"云课堂·Zoom", desc:"zoom · 线上教学/视频会议", url:"https://zoom.tongji.edu.cn" },
+    ]},
+    { icon:"🔬", name:"科研 · 财务", items:[
+      { icon:"🔬", name:"科研门户", desc:"ky · 科研项目/经费/成果管理", url:"https://ky.tongji.edu.cn" },
+      { icon:"🏛️", name:"科研管理部", desc:"kyy · 科研管理部官网", url:"https://kyy.tongji.edu.cn" },
+      { icon:"💰", name:"财务综合服务", desc:"cwc · 预约报账/缴费", url:"https://cwc.tongji.edu.cn" },
+      { icon:"💳", name:"财务处主站", desc:"tjcwc · 财务通知/办事指引", url:"https://tjcwc.tongji.edu.cn" },
+    ]},
+    { icon:"📚", name:"图书馆 · 邮箱", items:[
+      { icon:"📚", name:"图书馆", desc:"lib · 馆藏/数据库/空间预约", url:"https://www.lib.tongji.edu.cn" },
+      { icon:"✉️", name:"电子邮箱", desc:"mail · Coremail·学号@tongji.edu.cn", url:"https://mail.tongji.edu.cn" },
+    ]},
+    { icon:"👤", name:"数学方向 · 教授", items:[
+      { icon:"👤", name:"单海英", desc:"教授·组合数学与图论/化学图论/超图谱", url:"https://math.tongji.edu.cn/info/1120/8488.htm" },
+      { icon:"👤", name:"李雨生", desc:"教授·极值图论/Ramsey 理论", url:"https://math.tongji.edu.cn/info/1122/8424.htm" },
+      { icon:"👤", name:"张莉", desc:"教授·结构图论/图染色", url:"https://math.tongji.edu.cn/info/1122/10977.htm" },
+      { icon:"👤", name:"卢安晞", desc:"特聘研究员·图的结构/拓扑/算法", url:"https://math.tongji.edu.cn/info/1386/12604.htm" },
+    ]},
+  ]},
+
+  { icon:"📚", title:"文献检索", groups:[
+    { icon:"🔍", name:"学术搜索", items:[
+      { icon:"📚", name:"Google Scholar", desc:"全网学术文献检索", url:"https://scholar.google.com" },
+      { icon:"🧠", name:"Semantic Scholar", desc:"语义理解·引文图谱", url:"https://www.semanticscholar.org" },
+      { icon:"🔬", name:"OpenAlex", desc:"开放学术元数据库", url:"https://openalex.org" },
+      { icon:"📇", name:"Crossref", desc:"DOI 注册与元数据检索", url:"https://search.crossref.org" },
+      { icon:"🧮", name:"zbMATH Open", desc:"数学文献索引库（含图论/组合）", url:"https://zbmath.org" },
+      { icon:"🏛️", name:"MathSciNet", desc:"AMS 数学评论数据库", url:"https://mathscinet.ams.org" },
+      { icon:"🪐", name:"arXiv", desc:"预印本综合检索", url:"https://arxiv.org" },
+      { icon:"🧬", name:"arXiv · math.CO", desc:"组合数学最新预印本", url:"https://arxiv.org/list/math.CO/recent" },
+      { icon:"🖥️", name:"DBLP", desc:"计算机/离散数学会议论文索引", url:"https://dblp.org" },
+    ]},
+    { icon:"🕸️", name:"文献分析 · 追踪", items:[
+      { icon:"🕸️", name:"Connected Papers", desc:"论文引文图谱分析", url:"https://www.connectedpapers.com" },
+      { icon:"🗺️", name:"Litmaps", desc:"文献脉络地图", url:"https://www.litmaps.com" },
+      { icon:"🐇", name:"ResearchRabbit", desc:"文献推荐与追踪", url:"https://www.researchrabbit.ai" },
+      { icon:"🧬", name:"数学谱系", desc:"Math Genealogy 师承关系", url:"https://www.genealogy.math.ndsu.nodak.edu" },
+    ]},
+  ]},
+
+  { icon:"📬", title:"期刊投稿",
+    note:'<div class="legend"><div class="lt">选刊路线与层级（据《图论与组合数学期刊投稿指南 2026》整理）</div>'+
+         '<div><b>路线</b>：<span class="tag t-a">G</span>纯图论/极值图论 · <span class="tag t-a">P</span>随机图/概率组合 · <span class="tag t-a">A</span>代数/枚举/设计 · <span class="tag t-a">M</span>矩阵/谱图论 · <span class="tag t-a">C</span>图算法/组合优化 · <span class="tag t-a">Chem</span>化学图论</div>'+
+         '<div><b>层级</b>：<span class="tag t-s">S</span>冲刺（突破性成果） · <span class="tag t-a">A</span>强专业（主攻区） · <span class="tag t-am">A−</span>强相邻路线 · <span class="tag t-b">B</span>稳健中坚 · <span class="tag t-c">C</span>专业匹配 · <span class="tag t-d">D</span>谨慎选择</div>'+
+         '<div>卡片主链接为期刊官网；<b>“投稿”</b>为已核验的期刊专属投稿系统（Editorial Manager / OJS 等）。投稿前请以当年官方数据为准。</div></div>',
+    groups:[
+    { icon:"🥇", name:"S 层 · 冲刺", items:[
+      { icon:"📰", name:"JCTB", desc:"结构图论·极值图论旗舰（系列 B）", url:"https://www.sciencedirect.com/journal/journal-of-combinatorial-theory-series-b",
+        badges:[{t:"S",c:"t-s"},{t:"G",c:"rt"}], sub:{label:"投稿", url:"https://www.editorialmanager.com/jctb/"} },
+      { icon:"🥇", name:"Combinatorica", desc:"组合学概念性高影响力", url:"https://link.springer.com/journal/493",
+        badges:[{t:"S",c:"t-s"},{t:"G",c:"rt"},{t:"P",c:"rt"}], sub:{label:"投稿", url:"https://link.springer.com/journal/493/submission-guidelines"} },
+      { icon:"🥇", name:"Advances in Combinatorics", desc:"开放获取·以学术贡献为纲", url:"https://www.advancesincombinatorics.com/",
+        badges:[{t:"S",c:"t-s"},{t:"G",c:"rt"},{t:"P",c:"rt"}], sub:{label:"投稿", url:"https://www.advancesincombinatorics.com/about/submissions"} },
+      { icon:"🥇", name:"Forum Math. Sigma", desc:"高水平纯数学综合刊", url:"https://www.cambridge.org/core/journals/forum-of-mathematics-sigma",
+        badges:[{t:"S",c:"t-s"},{t:"G",c:"rt"},{t:"A",c:"rt"}], sub:{label:"投稿", url:"https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/information/about-this-journal/instructions-contributors"} },
+    ]},
+    { icon:"🏛️", name:"A 层 · 强专业", items:[
+      { icon:"📐", name:"Journal of Graph Theory", desc:"纯图论主线专业刊", url:"https://onlinelibrary.wiley.com/journal/10970118",
+        badges:[{t:"A",c:"t-a"},{t:"G",c:"rt"}], sub:{label:"投稿", url:"https://onlinelibrary.wiley.com/page/journal/10970118/homepage/forauthors.html"} },
+      { icon:"🏛️", name:"Combinatorial Theory", desc:"开放获取·组合综合", url:"https://escholarship.org/uc/combinatorial_theory",
+        badges:[{t:"A",c:"t-a"},{t:"G",c:"rt"},{t:"A",c:"rt"}], sub:{label:"投稿", url:"https://escholarship.org/uc/combinatorial_theory/submissionguidelines"} },
+      { icon:"🏛️", name:"SIAM J. Discrete Math.", desc:"离散数学·图算法·优化", url:"https://www.siam.org/publications/siam-journals/siam-journal-on-discrete-mathematics/",
+        badges:[{t:"A",c:"t-a"},{t:"G",c:"rt"},{t:"C",c:"rt"}], sub:{label:"投稿", url:"https://www.siam.org/publications/journals/about-siam-journals/information-for-authors/"} },
+      { icon:"🏛️", name:"European J. Combinatorics", desc:"稳健增量组合·图论·设计", url:"https://www.sciencedirect.com/journal/european-journal-of-combinatorics",
+        badges:[{t:"A",c:"t-a"},{t:"G",c:"rt"},{t:"A",c:"rt"}], sub:{label:"投稿", url:"https://www.sciencedirect.com/journal/european-journal-of-combinatorics/publish/guide-for-authors"} },
+      { icon:"🏛️", name:"Random Structures & Algorithms", desc:"随机图·概率组合·随机算法", url:"https://onlinelibrary.wiley.com/journal/10982418",
+        badges:[{t:"A",c:"t-a"},{t:"P",c:"rt"},{t:"G",c:"rt"}], sub:{label:"投稿", url:"https://onlinelibrary.wiley.com/page/journal/10982418/homepage/forauthors.html"} },
+      { icon:"🏛️", name:"Combin. Probab. Comput.", desc:"概率与组合真正交叉", url:"https://www.cambridge.org/core/journals/combinatorics-probability-and-computing",
+        badges:[{t:"A",c:"t-a"},{t:"P",c:"rt"},{t:"G",c:"rt"}], sub:{label:"投稿", url:"https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/information/about-this-journal/instructions-contributors"} },
+      { icon:"🏛️", name:"Algebraic Combinatorics", desc:"代数组合·表示论联系", url:"https://alco.centre-mersenne.org/",
+        badges:[{t:"A",c:"t-a"},{t:"A",c:"rt"},{t:"G",c:"rt"}], sub:{label:"投稿", url:"https://alco.centre-mersenne.org/page/submission/"} },
+      { icon:"🏛️", name:"Electron. J. Combin.", desc:"覆盖广·成熟组合成果（Diamond OA）", url:"https://www.combinatorics.org/ojs/index.php/eljc",
+        badges:[{t:"A",c:"t-a"},{t:"G",c:"rt"},{t:"A",c:"rt"}], sub:{label:"投稿", url:"https://www.combinatorics.org/ojs/index.php/eljc/login"} },
+    ]},
+    { icon:"⚔️", name:"A− 层 · 强相邻路线", items:[
+      { icon:"⚔️", name:"Discrete Analysis", desc:"离散分析·加性组合", url:"https://discreteanalysisjournal.com/",
+        badges:[{t:"A−",c:"t-am"},{t:"G",c:"rt"},{t:"P",c:"rt"}], sub:{label:"投稿", url:"https://discreteanalysisjournal.com/for-authors"} },
+      { icon:"⚔️", name:"JCTA", desc:"代数组合·枚举·设计旗舰（系列 A）", url:"https://www.sciencedirect.com/journal/journal-of-combinatorial-theory-series-a",
+        badges:[{t:"A−",c:"t-am"},{t:"A",c:"rt"}], sub:{label:"投稿", url:"https://www.editorialmanager.com/jcta/"} },
+      { icon:"⚔️", name:"Adv. in Applied Math.", desc:"应用组合·特殊函数", url:"https://www.sciencedirect.com/journal/advances-in-applied-mathematics",
+        badges:[{t:"A−",c:"t-am"},{t:"A",c:"rt"},{t:"P",c:"rt"}], sub:{label:"投稿", url:"https://www.editorialmanager.com/aam/"} },
+      { icon:"⚔️", name:"SIAM J. Matrix Analysis", desc:"矩阵分析·数值线代·谱", url:"https://www.siam.org/publications/siam-journals/siam-journal-on-matrix-analysis-and-applications/",
+        badges:[{t:"A−",c:"t-am"},{t:"M",c:"rt"}], sub:{label:"投稿", url:"https://www.siam.org/publications/journals/about-siam-journals/information-for-authors/"} },
+      { icon:"⚔️", name:"Linear Algebra & Appl.", desc:"谱图论·矩阵不等式·线代交叉", url:"https://www.sciencedirect.com/journal/linear-algebra-and-its-applications",
+        badges:[{t:"A−",c:"t-am"},{t:"M",c:"rt"},{t:"G",c:"rt"}], sub:{label:"投稿", url:"https://www.editorialmanager.com/laa/"} },
+    ]},
+    { icon:"🛡️", name:"B 层 · 稳健中坚", items:[
+      { icon:"📘", name:"Discrete Mathematics", desc:"图论·离散数学覆盖面广", url:"https://www.sciencedirect.com/journal/discrete-mathematics",
+        badges:[{t:"B",c:"t-b"},{t:"G",c:"rt"}], sub:{label:"投稿", url:"https://www.editorialmanager.com/DISCM/"} },
+      { icon:"📘", name:"Annals of Combinatorics", desc:"《组合年鉴》(组合年刊)·代数·几何·枚举组合", url:"https://link.springer.com/journal/26",
+        badges:[{t:"B",c:"t-b"},{t:"A",c:"rt"},{t:"G",c:"rt"}], sub:{label:"投稿", url:"https://submission.springernature.com/new-submission/26/3"} },
+      { icon:"📘", name:"J. Algebraic Combinatorics", desc:"代数组合·表示论·关联方案", url:"https://link.springer.com/journal/10801",
+        badges:[{t:"B",c:"t-b"},{t:"A",c:"rt"}], sub:{label:"投稿", url:"https://www.editorialmanager.com/jaco/"} },
+      { icon:"📘", name:"Journal of Combinatorics", desc:"专业组合数学成果", url:"https://www.intlpress.com/site/pub/pages/journals/items/joc/_home/_main/index.php",
+        badges:[{t:"B",c:"t-b"},{t:"G",c:"rt"},{t:"A",c:"rt"}], sub:{label:"投稿", url:"https://www.intlpress.com/site/pub/pages/journals/items/joc/_home/_submission/index.php"} },
+      { icon:"📘", name:"Linear & Multilinear Algebra", desc:"线代·多线性代数·矩阵理论", url:"https://www.tandfonline.com/journals/glma20",
+        badges:[{t:"B",c:"t-b"},{t:"M",c:"rt"}], sub:{label:"投稿", url:"https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=glma20"} },
+      { icon:"📘", name:"Discrete Applied Math.", desc:"图算法·组合优化·真实应用", url:"https://www.sciencedirect.com/journal/discrete-applied-mathematics",
+        badges:[{t:"B",c:"t-b"},{t:"C",c:"rt"},{t:"G",c:"rt"}], sub:{label:"投稿", url:"https://www.editorialmanager.com/dam/"} },
+      { icon:"📘", name:"J. Combinatorial Optimization", desc:"组合优化·近似算法·图算法", url:"https://www.springer.com/journal/10878",
+        badges:[{t:"B",c:"t-b"},{t:"C",c:"rt"},{t:"G",c:"rt"}], sub:{label:"投稿", url:"https://www.editorialmanager.com/joco/"} },
+      { icon:"📘", name:"Applicable Anal. & DM", desc:"离散数学与分析交叉", url:"https://pefmath.etf.bg.ac.rs/",
+        badges:[{t:"B",c:"t-b"},{t:"G",c:"rt"},{t:"C",c:"rt"}], sub:{label:"投稿", url:"https://pefmath.etf.bg.ac.rs/instructions-for-authors.html"} },
+      { icon:"📘", name:"Graphs and Combinatorics", desc:"传统图论与组合", url:"https://link.springer.com/journal/373",
+        badges:[{t:"B",c:"t-b"},{t:"G",c:"rt"}], sub:{label:"投稿", url:"https://link.springer.com/journal/373/submission-guidelines"} },
+      { icon:"📘", name:"Ars Math. Contemporanea", desc:"离散结构·跨领域交叉（Diamond OA）", url:"https://amc-journal.eu/",
+        badges:[{t:"B",c:"t-b"},{t:"G",c:"rt"},{t:"A",c:"rt"}], sub:{label:"投稿", url:"https://amc-journal.eu/index.php/amc/login"} },
+    ]},
+    { icon:"🎯", name:"C 层 · 专业匹配", items:[
+      { icon:"🎯", name:"Electron. J. Linear Algebra", desc:"线性代数·矩阵理论", url:"https://journals.uwyo.edu/index.php/ela",
+        badges:[{t:"C",c:"t-c"},{t:"M",c:"rt"}], sub:{label:"投稿", url:"https://journals.uwyo.edu/index.php/ela/login"} },
+      { icon:"🎯", name:"Discuss. Math. Graph Theory", desc:"纯图论·图参数·结构结果", url:"https://www.dmgt.uz.zgora.pl/",
+        badges:[{t:"C",c:"t-c"},{t:"G",c:"rt"}], sub:{label:"投稿", url:"https://www.dmgt.uz.zgora.pl/submission.php"} },
+      { icon:"🎯", name:"Australas. J. Combin.", desc:"成熟图论·枚举·组合（Diamond OA）", url:"https://ajc.maths.uq.edu.au/",
+        badges:[{t:"C",c:"t-c"},{t:"G",c:"rt"},{t:"A",c:"rt"}], sub:{label:"投稿", url:"https://ajc.maths.uq.edu.au/?page=authors"} },
+      { icon:"🎯", name:"Contrib. to Discrete Math.", desc:"离散数学完整专业工作", url:"https://cdm.ucalgary.ca/",
+        badges:[{t:"C",c:"t-c"},{t:"G",c:"rt"},{t:"A",c:"rt"}], sub:{label:"投稿", url:"https://cdm.ucalgary.ca/index.php/cdm/login"} },
+      { icon:"🎯", name:"Discrete Math. & Theor. CS", desc:"图算法·TCS 交叉（Diamond OA）", url:"https://dmtcs.episciences.org/",
+        badges:[{t:"C",c:"t-c"},{t:"C",c:"rt"},{t:"G",c:"rt"}], sub:{label:"投稿", url:"https://dmtcs.episciences.org/submit"} },
+      { icon:"🎯", name:"Comm. Comb. & Optim.", desc:"组合优化·图算法·离散优化", url:"https://comb-opt.atu.ac.ir/",
+        badges:[{t:"C",c:"t-c"},{t:"C",c:"rt"},{t:"G",c:"rt"}], sub:{label:"投稿", url:"https://comb-opt.atu.ac.ir/journal/authors.note"} },
+    ]},
+    { icon:"⚠️", name:"D 层 · 谨慎选择", items:[
+      { icon:"⚠️", name:"AKCE Int. J. Graphs Comb.", desc:"图论组合·专业/区域主题", url:"https://www.tandfonline.com/journals/uakc20",
+        badges:[{t:"D",c:"t-d"},{t:"G",c:"rt"}], sub:{label:"投稿", url:"https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=uakc20"} },
+      { icon:"⚠️", name:"MATCH", desc:"化学图论·数学化学", url:"https://match.pmf.kg.ac.rs/",
+        badges:[{t:"D",c:"t-d"},{t:"Chem",c:"rt"},{t:"G",c:"rt"}], sub:{label:"投稿", url:"https://match.pmf.kg.ac.rs/prepare.html"} },
+      { icon:"⚠️", name:"Electron. J. Graph Theory Appl.", desc:"应用图论·专门图论成果", url:"https://www.ejgta.org/",
+        badges:[{t:"D",c:"t-d"},{t:"G",c:"rt"}], sub:{label:"投稿", url:"https://www.ejgta.org/index.php/ejgta/login"} },
+      { icon:"⚠️", name:"Discrete Math. Letters", desc:"短文·单一结果·快速发表", url:"https://www.dmlett.com/",
+        badges:[{t:"D",c:"t-d"},{t:"G",c:"rt"}], sub:{label:"投稿", url:"https://www.dmlett.com/submissions"} },
+    ]},
+    { icon:"🔗", name:"相邻方向 · 补充", items:[
+      { icon:"💻", name:"SIAM J. Computing", desc:"理论计算机·图算法旗舰", url:"https://epubs.siam.org/journal/smjcat", badges:[{t:"C",c:"rt"}] },
+      { icon:"💻", name:"J. of the ACM", desc:"计算机科学理论旗舰", url:"https://jacm.acm.org/", badges:[{t:"C",c:"rt"}] },
+      { icon:"💻", name:"ACM Trans. Algorithms", desc:"算法设计与分析", url:"https://dl.acm.org/journal/talg", badges:[{t:"C",c:"rt"}] },
+      { icon:"💻", name:"Algorithmica", desc:"算法理论·应用", url:"https://link.springer.com/journal/453", badges:[{t:"C",c:"rt"}] },
+      { icon:"💻", name:"Theoret. Comput. Sci.", desc:"理论计算机综合", url:"https://www.sciencedirect.com/journal/theoretical-computer-science", badges:[{t:"C",c:"rt"}] },
+      { icon:"📈", name:"Discrete Optimization", desc:"离散优化模型·算法·复杂度", url:"https://www.sciencedirect.com/journal/discrete-optimization", badges:[{t:"C",c:"rt"}] },
+      { icon:"📈", name:"Networks", desc:"网络优化·网络流", url:"https://onlinelibrary.wiley.com/journal/10970037", badges:[{t:"C",c:"rt"}] },
+      { icon:"🔐", name:"Designs, Codes & Crypt.", desc:"设计·编码·密码学", url:"https://link.springer.com/journal/10623", badges:[{t:"A",c:"rt"}] },
+      { icon:"📊", name:"Order", desc:"偏序·格·序结构", url:"https://link.springer.com/journal/11083", badges:[{t:"A",c:"rt"}] },
+      { icon:"🔢", name:"J. Integer Sequences", desc:"整数序列·枚举（开放）", url:"https://cs.uwaterloo.ca/journals/JIS/", badges:[{t:"A",c:"rt"}] },
+      { icon:"🌐", name:"Network Science", desc:"真实/复杂网络研究", url:"https://www.cambridge.org/core/journals/network-science" },
+      { icon:"🌐", name:"J. Complex Networks", desc:"复杂网络建模与分析", url:"https://academic.oup.com/comnet" },
+    ]},
+  ]},
+
+  { icon:"🕸️", title:"图论·组合", groups:[
+    { icon:"🗄️", name:"图论 · 组合数据库", items:[
+      { icon:"🌐", name:"Graph Classes", desc:"图类百科与包含关系判定", url:"https://www.graphclasses.org" },
+      { icon:"🏠", name:"House of Graphs", desc:"图数据库·按属性搜索", url:"https://hog.grinvin.org" },
+      { icon:"📐", name:"Design Theory", desc:"组合设计资源与数据库", url:"http://designtheory.org" },
+      { icon:"🪢", name:"Knot Atlas", desc:"纽结不变量数据库", url:"https://katlas.org" },
+      { icon:"🔍", name:"finitegeometry.org", desc:"有限几何文献与讲义", url:"http://finitegeometry.org" },
+    ]},
+    { icon:"📖", name:"参考 · 百科", items:[
+      { icon:"🌐", name:"Wolfram MathWorld", desc:"数学百科全书", url:"https://mathworld.wolfram.com" },
+      { icon:"🔢", name:"OEIS", desc:"整数序列在线百科", url:"https://oeis.org" },
+      { icon:"📘", name:"Encyclopedia of Math", desc:"数学百科（EMS）", url:"https://encyclopediaofmath.org" },
+      { icon:"🧬", name:"nLab", desc:"现代数学·范畴论与结构", url:"https://ncatlab.org" },
+      { icon:"🧩", name:"UnsolvedMath", desc:"开放数学问题库（Hilbert/Smale/Millennium）", url:"https://unsolvedmath.com" },
+      { icon:"❓", name:"MathOverflow", desc:"研究级数学问答社区", url:"https://mathoverflow.net" },
+      { icon:"💬", name:"Math StackExchange", desc:"通用数学问答", url:"https://math.stackexchange.com" },
+    ]},
+    { icon:"🧮", name:"科研计算", items:[
+      { icon:"🐍", name:"SageMath", desc:"开源数学软件·图论组合计算", url:"https://www.sagemath.org" },
+      { icon:"🧩", name:"GAP", desc:"计算离散代数·群论", url:"https://www.gap-system.org" },
+      { icon:"🔗", name:"nauty", desc:"图同构与自同构计算（McKay & Piperno）", url:"https://pallini.di.uniroma1.it" },
+      { icon:"🌐", name:"Combinatorial Object Server", desc:"nauty geng 在线生成图", url:"http://combos.org/nauty" },
+      { icon:"🧰", name:"NetworkX", desc:"Python 网络分析", url:"https://networkx.org" },
+      { icon:"📊", name:"igraph", desc:"图分析与可视化库", url:"https://igraph.org" },
+      { icon:"⚡", name:"WolframAlpha", desc:"符号计算与查询", url:"https://www.wolframalpha.com" },
+      { icon:"📈", name:"Desmos", desc:"在线图形计算器", url:"https://www.desmos.com/calculator" },
+      { icon:"📐", name:"GeoGebra", desc:"几何与代数互动", url:"https://www.geogebra.org" },
+      { icon:"🧮", name:"Symbolab", desc:"分步解题工具", url:"https://www.symbolab.com" },
+    ]},
+  ]},
+
+  { icon:"🏛️", title:"学会·会议", groups:[
+    { icon:"🎖️", name:"数学学会 · 组织", items:[
+      { icon:"🏛️", name:"AMS", desc:"美国数学会", url:"https://www.ams.org" },
+      { icon:"📈", name:"SIAM", desc:"工业与应用数学学会", url:"https://www.siam.org" },
+      { icon:"🇬🇧", name:"LMS", desc:"伦敦数学会", url:"https://www.lms.ac.uk" },
+      { icon:"🇪🇺", name:"EMS", desc:"欧洲数学会", url:"https://euromathsoc.org" },
+      { icon:"🇨🇳", name:"中国数学会", desc:"全国数学学术组织", url:"https://www.cms.org.cn" },
+      { icon:"🇨🇳", name:"中国工业与应用数学学会", desc:"CSIAM", url:"https://www.csiam.org.cn" },
+      { icon:"🇨🇳", name:"中国运筹学会", desc:"运筹学·最优化", url:"https://www.orsc.org.cn" },
+      { icon:"🎖️", name:"ICA", desc:"组合数学及其应用研究所", url:"https://the-ica.org" },
+    ]},
+    { icon:"📅", name:"会议 · 动态", items:[
+      { icon:"🇬🇧", name:"British Combinatorial Comm.", desc:"BCC·英国组合会议系列", url:"https://www.britishcombinatorics.org.uk/" },
+      { icon:"📈", name:"SIAM 会议 (SODA/DM…)", desc:"SIAM 离散算法/数学会议列表", url:"https://www.siam.org/conferences-events/siam-conferences/" },
+      { icon:"🎖️", name:"ICA 会议动态", desc:"年度组合学会议清单", url:"https://the-ica.org" },
+      { icon:"🇪🇺", name:"ECCO", desc:"欧洲组合优化分会", url:"https://ecco.grenoble-inp.fr/index.php" },
+      { icon:"📅", name:"WikiCFP", desc:"计算机/离散会议征稿日历", url:"http://www.wikicfp.com" },
+    ]},
+  ]},
+
+  { icon:"👤", title:"学者主页", groups:[
+    { icon:"🌟", name:"数学家主页", items:[
+      { icon:"👤", name:"Terence Tao", desc:"UCLA · 分析/组合/数论", url:"https://terrytao.wordpress.com" },
+      { icon:"👤", name:"László Lovász", desc:"Eötvös · 图论/组合", url:"https://www.cs.elte.hu/~lovasz" },
+      { icon:"👤", name:"Noga Alon", desc:"Princeton · 极值/随机组合", url:"https://www.math.tau.ac.il/~nogaa" },
+      { icon:"👤", name:"Paul Seymour", desc:"Princeton · 结构图论", url:"https://web.math.princeton.edu/~pds" },
+      { icon:"👤", name:"János Pach", desc:"ISTA · 离散与计算几何", url:"https://www.math.nyu.edu/~pach" },
+      { icon:"👤", name:"Daniel Spielman", desc:"Yale · 谱图论/算法", url:"https://cs-www.cs.yale.edu/homes/spielman" },
+      { icon:"👤", name:"Doron Zeilberger", desc:"Rutgers · 枚举/超几何", url:"https://sites.math.rutgers.edu/~zeilberg" },
+      { icon:"👤", name:"Herbert Wilf", desc:"Penn · 枚举组合（已故）", url:"https://www.math.upenn.edu/~wilf" },
+      { icon:"👤", name:"Igor Pak", desc:"UCLA · 组合/枚举", url:"https://www.math.ucla.edu/~pak" },
+      { icon:"👤", name:"Don Knuth", desc:"Stanford · 算法/组合", url:"https://www-cs-faculty.stanford.edu/~uno" },
+      { icon:"👤", name:"Steven Skiena", desc:"Stony Brook · 算法/图", url:"https://www.cs.sunysb.edu/~skiena" },
+    ]},
+  ]},
+
+  { icon:"✍️", title:"写作·LaTeX", groups:[
+    { icon:"🌐", name:"翻译 · 润色", items:[
+      { icon:"🌐", name:"DeepL", desc:"高质量翻译", url:"https://www.deepl.com/translator" },
+      { icon:"🈶", name:"Google 翻译", desc:"即时翻译", url:"https://translate.google.com" },
+      { icon:"✅", name:"Grammarly", desc:"英文语法与润色", url:"https://www.grammarly.com" },
+      { icon:"📚", name:"学术短语库", desc:"Manchester Phrasebank", url:"https://www.phrasebank.manchester.ac.uk" },
+      { icon:"🧬", name:"Writefull", desc:"学术写作辅助·语料校对", url:"https://www.writefull.com" },
+    ]},
+    { icon:"📐", name:"LaTeX · 文献", items:[
+      { icon:"📐", name:"Overleaf", desc:"在线 LaTeX 编辑器", url:"https://www.overleaf.com" },
+      { icon:"📋", name:"Overleaf 模板库", desc:"期刊/会议 LaTeX 模板", url:"https://www.overleaf.com/latex/templates" },
+      { icon:"📸", name:"Mathpix", desc:"公式 OCR·截图转 LaTeX", url:"https://mathpix.com" },
+      { icon:"✏️", name:"Detexify", desc:"手绘符号识别", url:"https://detexify.kirelabs.org" },
+      { icon:"📑", name:"Zotero", desc:"文献管理", url:"https://www.zotero.org" },
+      { icon:"📎", name:"Mendeley", desc:"文献管理与协作", url:"https://www.mendeley.com" },
+      { icon:"🧮", name:"CTAN", desc:"TeX 宏包官方库", url:"https://ctan.org" },
+      { icon:"🎨", name:"TeXample", desc:"TiKZ/PGF 示例", url:"https://texample.net" },
+      { icon:"🏗️", name:"LaTeX Studio", desc:"中文 LaTeX 社区", url:"https://www.latexstudio.net" },
+      { icon:"📖", name:"TeXdoc", desc:"宏包文档速查", url:"https://texdoc.net" },
+      { icon:"🏛️", name:"TUG", desc:"TeX 用户组", url:"https://www.tug.org" },
+      { icon:"🖼️", name:"Beamer 主题矩阵", desc:"Beamer 主题一览", url:"https://www.hartwork.org/beamer-theme-matrix" },
+    ]},
+  ]},
+
+  { icon:"🤖", title:"AI 工具", groups:[
+    { icon:"💬", name:"对话助手", items:[
+      { icon:"💬", name:"ChatGPT", desc:"OpenAI 通用对话", url:"https://chatgpt.com" },
+      { icon:"🟠", name:"Claude", desc:"Anthropic · 长文/代码", url:"https://claude.ai" },
+      { icon:"✨", name:"Gemini", desc:"Google 多模态", url:"https://gemini.google.com" },
+      { icon:"🐋", name:"DeepSeek", desc:"深度求索", url:"https://chat.deepseek.com" },
+      { icon:"🌊", name:"Qwen", desc:"通义千问", url:"https://chat.qwen.ai" },
+      { icon:"🏗️", name:"Grok", desc:"xAI 对话", url:"https://grok.com" },
+      { icon:"🔷", name:"Microsoft Copilot", desc:"微软 AI 助手", url:"https://copilot.microsoft.com" },
+      { icon:"🌱", name:"豆包", desc:"字节 AI 助手", url:"https://www.doubao.com" },
+      { icon:"🤖", name:"Manus", desc:"通用智能体", url:"https://manus.im" },
+    ]},
+    { icon:"🧮", name:"数学 AI · 定理证明", items:[
+      { icon:"🧮", name:"MathGPT", desc:"数学解题 AI", url:"https://mathgpt.com" },
+      { icon:"🧮", name:"ThetaWise", desc:"STEM 解题·可视化讲解", url:"https://thetawise.ai" },
+      { icon:"📊", name:"Julius AI", desc:"数据分析·数学建模", url:"https://julius.ai" },
+      { icon:"📸", name:"Photomath", desc:"拍照解题·分步讲解", url:"https://photomath.com" },
+      { icon:"🧩", name:"Lean 4 (mathlib)", desc:"定理证明器·形式化数学", url:"https://lean-lang.org" },
+      { icon:"🏆", name:"AlphaProof / AlphaGeometry", desc:"DeepMind 数学 AI（IMO 银牌级）", url:"https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/" },
+    ]},
+    { icon:"🔬", name:"科研 · 文献智能", items:[
+      { icon:"🔎", name:"Perplexity", desc:"AI 检索问答·附来源", url:"https://www.perplexity.ai" },
+      { icon:"🔍", name:"秘塔 AI 搜索", desc:"无广告学术检索", url:"https://metaso.cn" },
+      { icon:"📒", name:"NotebookLM", desc:"Google 文献笔记助手", url:"https://notebooklm.google.com" },
+      { icon:"🧪", name:"Elicit", desc:"文献问答·结构化提炼", url:"https://elicit.com" },
+      { icon:"⚖️", name:"Consensus", desc:"基于文献证据的问答", url:"https://consensus.app" },
+      { icon:"📚", name:"SciSpace", desc:"论文解析·AI 对话阅读", url:"https://scispace.com" },
+      { icon:"🪐", name:"AlphaXiv", desc:"与 arXiv 论文对话", url:"https://alphaxiv.org" },
+      { icon:"📄", name:"ChatPDF", desc:"PDF 论文聊天·摘要提问", url:"https://www.chatpdf.com" },
+      { icon:"✍️", name:"Paperpal", desc:"学术写作·投稿校对", url:"https://paperpal.com" },
+    ]},
+    { icon:"📈", name:"动态 · 趋势", items:[
+      { icon:"🏆", name:"LMArena", desc:"模型对战评测", url:"https://lmarena.ai" },
+      { icon:"📊", name:"Artificial Analysis", desc:"模型能力/价格独立评测", url:"https://artificialanalysis.ai" },
+      { icon:"📈", name:"Epoch AI", desc:"AI 进展数据与趋势分析", url:"https://epochai.org" },
+      { icon:"💻", name:"Papers with Code", desc:"论文+代码+榜单", url:"https://paperswithcode.com" },
+      { icon:"🗞️", name:"ArXiv Sanity", desc:"arXiv 论文筛选·订阅推荐", url:"https://arxiv-sanity-lite.com" },
+      { icon:"🤗", name:"Hugging Face", desc:"模型与数据集社区", url:"https://huggingface.co" },
+      { icon:"📡", name:"OpenRouter", desc:"多模型 API 路由", url:"https://openrouter.ai" },
+    ]},
+  ]},
+
+  { icon:"🧠", title:"AI×数学", groups:[
+    { icon:"💬", name:"一线数学家 · 观点", items:[
+      { icon:"👤", name:"Terence Tao — What's New", desc:"陶哲轩博客·AI 协作数学研究一手体验", url:"https://terrytao.wordpress.com" },
+      { icon:"👤", name:"Gowers's Weblog", desc:"菲尔兹奖得主·实测 LLM 数学能力与反思", url:"https://gowers.wordpress.com" },
+      { icon:"🕸️", name:"Proofs and Prompts", desc:"数学界 AI 观点社区·多元声音投稿", url:"https://proofsandprompts.com" },
+    ]},
+    { icon:"🧮", name:"AI 解数学 · 形式化", items:[
+      { icon:"🏆", name:"VibeMathed", desc:"追踪 AI 攻克公开数学猜想·Lean 验证", url:"https://vibemathed.com" },
+      { icon:"🧩", name:"Xena Project", desc:"Kevin Buzzard·Lean 形式化证明前沿", url:"https://xenaproject.wordpress.com" },
+    ]},
+    { icon:"📈", name:"评测 · 工具", items:[
+      { icon:"🏆", name:"MathArena", desc:"ETH 大模型数学评测·排行榜与成本", url:"https://matharena.ai" },
+      { icon:"🌐", name:"GPT IP 风险检测", desc:"ChatGPT/Codex 出口 IP 纯净度与连通检测", url:"https://ip.net.coffee/gpt/" },
+    ]},
+  ]},
+
+  { icon:"💻", title:"通用工具", groups:[
+    { icon:"💻", name:"开发", items:[
+      { icon:"🐙", name:"GitHub", desc:"代码托管与协作", url:"https://github.com" },
+      { icon:"🧩", name:"Stack Overflow", desc:"编程问答", url:"https://stackoverflow.com" },
+      { icon:"📘", name:"MDN Web Docs", desc:"Web 标准文档", url:"https://developer.mozilla.org" },
+      { icon:"🌿", name:"开源中国", desc:"中文开源社区", url:"https://www.oschina.net" },
+      { icon:"🔬", name:"SciPy", desc:"科学计算 Python 库", url:"https://www.scipy.org" },
+      { icon:"🏋️", name:"LeetCode", desc:"算法练习", url:"https://leetcode.com" },
+      { icon:"✏️", name:"Cursor", desc:"AI 代码编辑器", url:"https://www.cursor.com" },
+      { icon:"🔄", name:"Replit", desc:"在线 IDE", url:"https://replit.com" },
+    ]},
+    { icon:"📊", name:"数据 · 实验", items:[
+      { icon:"🏆", name:"Kaggle", desc:"数据科学竞赛与数据集", url:"https://www.kaggle.com" },
+      { icon:"📈", name:"Google Colab", desc:"在线 Jupyter 环境", url:"https://colab.research.google.com" },
+      { icon:"🤗", name:"HF Datasets", desc:"HuggingFace 数据集", url:"https://huggingface.co/datasets" },
+      { icon:"📂", name:"Google Dataset", desc:"数据集搜索引擎", url:"https://datasetsearch.research.google.com" },
+      { icon:"📊", name:"UCI ML Repository", desc:"经典机器学习数据集", url:"https://archive.ics.uci.edu" },
+    ]},
+    { icon:"🎓", name:"开放课程", items:[
+      { icon:"🏛️", name:"MIT OCW", desc:"麻省理工开放课程", url:"https://ocw.mit.edu" },
+      { icon:"🎓", name:"Khan Academy", desc:"可汗学院", url:"https://www.khanacademy.org" },
+      { icon:"🇨🇳", name:"中国大学MOOC", desc:"国内开放课程", url:"https://www.icourse163.org" },
+      { icon:"🎓", name:"学堂在线", desc:"清华大学慕课平台", url:"https://www.xuetangx.com" },
+      { icon:"🌐", name:"Coursera", desc:"国际慕课", url:"https://www.coursera.org" },
+      { icon:"🎬", name:"edX", desc:"国际慕课平台", url:"https://www.edx.org" },
+      { icon:"🇨🇳", name:"国家智慧教育", desc:"国家教育公共服务平台", url:"https://www.smartedu.cn" },
+    ]},
+    { icon:"🪪", name:"学术身份", items:[
+      { icon:"🆔", name:"ORCID", desc:"研究者唯一标识", url:"https://orcid.org" },
+      { icon:"🧬", name:"Scholar 作者页", desc:"谷歌学术个人主页", url:"https://scholar.google.com/citations" },
+      { icon:"🌾", name:"ResearchGate", desc:"学术社交网络", url:"https://www.researchgate.net" },
+      { icon:"💼", name:"LinkedIn", desc:"职业社交", url:"https://www.linkedin.com" },
+      { icon:"🆔", name:"WoS Researcher", desc:"Web of Science 作者", url:"https://www.webofscience.com/wos/author/search" },
+      { icon:"🎯", name:"Scopus Author", desc:"Scopus 作者档案", url:"https://www.scopus.com" },
+      { icon:"🤝", name:"科研之友", desc:"中文科研协作平台", url:"https://www.scholarmate.com" },
+    ]},
+    { icon:"🧰", name:"资源 · 工具", items:[
+      { icon:"🔍", name:"虫部落搜索", desc:"聚合搜索导航", url:"http://www.chongbuluo.com" },
+      { icon:"📖", name:"Online Books", desc:"Penn 在线书籍目录", url:"https://onlinebooks.library.upenn.edu" },
+      { icon:"🏛️", name:"Project Gutenberg", desc:"公版电子书库", url:"https://www.gutenberg.org" },
+      { icon:"🗄️", name:"Internet Archive", desc:"网络档案馆", url:"https://archive.org" },
+      { icon:"📰", name:"Quanta Magazine", desc:"数学与科学深度报道", url:"https://www.quantamagazine.org" },
+      { icon:"🔬", name:"科学网", desc:"中文科技新闻社区", url:"https://www.sciencenet.cn" },
+    ]},
+  ]},
+];
+
+/* ---------- 渲染 Tab 与面板 ---------- */
+const tabsEl = document.getElementById('tabs');
+const panelsEl = document.getElementById('panels');
+
+function makeBadge(x){
+  const b = document.createElement('span');
+  b.className = 'badge ' + (x.c || '');
+  b.textContent = x.t;
+  return b;
+}
+function makeTile(it){
+  const tile = document.createElement('div');
+  tile.className = 'tile';
+  const main = document.createElement('a');
+  main.className = 'tmain'; main.href = it.url; main.target = '_blank'; main.rel = 'noopener';
+  main.title = it.name + (it.desc ? ' — ' + it.desc : '');
+  const ti = document.createElement('span'); ti.className = 'ti'; ti.textContent = it.icon || '🌐';
+  const tt = document.createElement('span'); tt.className = 'tt';
+  const tn = document.createElement('span'); tn.className = 'tn'; tn.textContent = it.name;
+  tt.appendChild(tn);
+  if (it.desc){ const td = document.createElement('span'); td.className = 'td'; td.textContent = it.desc; tt.appendChild(td); }
+  main.appendChild(ti); main.appendChild(tt);
+  tile.appendChild(main);
+  const side = document.createElement('span'); side.className = 'side';
+  if (it.sub){
+    const s = document.createElement('a'); s.className = 'sub';
+    s.href = it.sub.url; s.target = '_blank'; s.rel = 'noopener';
+    s.textContent = it.sub.label || '投稿'; s.title = it.sub.label || '投稿 / 登录入口';
+    side.appendChild(s);
+  }
+  if (it.badges && it.badges.length){
+    const bw = document.createElement('span'); bw.className = 'badges';
+    it.badges.forEach(x => bw.appendChild(makeBadge(x)));
+    side.appendChild(bw);
+  }
+  if (side.childNodes.length) tile.appendChild(side);
+  return tile;
+}
+
+tabs.forEach((tab, i) => {
+  const b = document.createElement('button');
+  b.className = 'tab'; b.textContent = tab.icon + ' ' + tab.title;
+  b.addEventListener('click', () => showTab(i));
+  tabsEl.appendChild(b);
+
+  const panel = document.createElement('div');
+  panel.className = 'panel';
+  if (tab.note) panel.insertAdjacentHTML('beforeend', tab.note);
+  tab.groups.forEach(g => {
+    const gt = document.createElement('div');
+    gt.className = 'group-title';
+    gt.innerHTML = '<span class="icon">' + g.icon + '</span>' + g.name;
+    const cnt = document.createElement('span'); cnt.className = 'cnt'; cnt.textContent = g.items.length;
+    gt.appendChild(cnt);
+    panel.appendChild(gt);
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    g.items.forEach(it => grid.appendChild(makeTile(it)));
+    panel.appendChild(grid);
+  });
+  panelsEl.appendChild(panel);
+});
+
+function showTab(i){
+  document.querySelectorAll('.tab').forEach((t, j) => t.classList.toggle('active', j === i));
+  document.querySelectorAll('.panel').forEach((p, j) => p.classList.toggle('active', j === i));
+  localStorage.setItem('acad-tab', String(i));
+  const t = tabs[i];
+  if (t) document.getElementById('q').placeholder = '在「' + t.title + '」相关站搜索…（/ 聚焦，Esc 取消）';
+}
+const savedTab = parseInt(localStorage.getItem('acad-tab') || '0', 10);
+showTab(Number.isFinite(savedTab) && savedTab < tabs.length ? savedTab : 0);
+
+/* ---------- 搜索 ---------- */
+const engines = {
+  scholar:  h => 'https://scholar.google.com/scholar?q=' + h,
+  arxiv:    h => 'https://arxiv.org/search/?query=' + h,
+  zbmath:   h => 'https://zbmath.org/?q=' + h,
+  semantic: h => 'https://www.semanticscholar.org/search?q=' + h,
+  crossref: h => 'https://search.crossref.org/?q=' + h,
+  openalex: h => 'https://openalex.org/search?q=' + h,
+  google:   h => 'https://www.google.com/search?q=' + h,
+  bing:     h => 'https://www.bing.com/search?q=' + h,
+};
+document.getElementById('searchForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = document.getElementById('q').value.trim();
+  if (!q) return;
+  window.open(engines[document.getElementById('engine').value](encodeURIComponent(q)), '_blank');
+  document.getElementById('q').value = '';
+});
+
+/* 快捷键：/ 聚焦，Esc 取消 */
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+    e.preventDefault(); document.getElementById('q').focus();
+  }
+  if (e.key === 'Escape') document.getElementById('q').blur();
+});
+
+/* ---------- 时钟 ---------- */
+function pad(n){ return String(n).padStart(2, '0'); }
+function tick(){
+  const n = new Date();
+  document.getElementById('time').textContent = pad(n.getHours()) + ':' + pad(n.getMinutes()) + ':' + pad(n.getSeconds());
+  const wd = ['日','一','二','三','四','五','六'][n.getDay()];
+  document.getElementById('date').textContent = (n.getMonth()+1) + '月' + n.getDate() + '日 星期' + wd;
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- 主题 ---------- */
+function toggleTheme(){
+  const d = document.documentElement;
+  const next = d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  d.setAttribute('data-theme', next);
+  localStorage.setItem('acad-theme', next);
+  document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️ 浅色' : '🌙 深色';
+}
+(function(){
+  if (localStorage.getItem('acad-theme') === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.getElementById('themeBtn').textContent = '☀️ 浅色';
+  }
+})();
+</script>
+</body>
+</html>
