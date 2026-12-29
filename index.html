@@ -220,6 +220,41 @@
 }
 
 
+.trackbar,#quick,.trackHead,.trackRow,.trackActions{display:flex;align-items:center;gap:9px}
+.trackbar{margin:4px 0 12px;border-block:1px solid var(--border);padding:10px 0}
+#quick{overflow:auto;min-width:0;scrollbar-width:thin;padding:2px}
+:is(.trackbar,#tracker,.trackMini) :is(a,button),.trackMini{display:inline-flex;align-items:center;justify-content:center;background:var(--card);font-family:inherit;font-size:14px;font-weight:600;line-height:1.4;white-space:nowrap;text-decoration:none;color:var(--accent);border:1px solid var(--accent-border);border-radius:8px;padding:8px 12px;cursor:pointer}
+.trackbar #trackOpen,#tracker .primary{color:white;background:#116454;border-color:#116454}
+.trackbar :is(a,button):hover,#tracker :is(a,button):hover,.trackMini:hover{box-shadow:inset 0 0 0 1px currentColor}
+.trackMini,.sheet .trackMini{display:inline-flex;color:var(--accent);background:var(--accent-soft);border-radius:6px;font-size:12px;line-height:1.5;padding:3px 7px;margin-left:7px;vertical-align:middle;align-self:center}
+.sheet .trackMini:hover{text-decoration:none}
+#tracker{margin:auto;width:min(700px,95vw);max-height:90dvh;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:18px 22px;box-shadow:var(--shadow);font-size:14px}
+#tracker[open]{display:flex;flex-direction:column}
+#tracker::backdrop{background:rgba(9,32,43,.48)}
+.trackHead{justify-content:space-between;margin-bottom:12px}
+.trackHead h2{font-size:21px}
+#tracker #closeTrack{font-size:22px;padding:1px 10px}
+#findTrack{width:100%;background:var(--bg);color:var(--text);font:inherit;padding:12px;border:1px solid var(--accent-border);border-radius:9px}
+#trackContent{overflow:auto;overscroll-behavior:contain;min-height:0}
+#trackCount,.privacy,.trackRow small{color:var(--sub);font-size:13px;line-height:1.6;padding:9px 0}
+.privacy{padding-bottom:0;border-top:1px solid var(--border)}
+.trackRow{padding:12px 3px;border-top:1px solid var(--border)}
+.trackRow>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.trackRow small{display:block;padding:3px 0 0}
+#tracker .pin{font-weight:500;padding:7px;font-size:13px}
+#tracker [aria-pressed=true]{background:var(--accent-soft)}
+.trackActions{flex-wrap:wrap;margin:12px 0}
+.trackInfo{padding:16px;background:var(--accent-soft);border-radius:10px;margin:10px 0;line-height:1.8;overflow-wrap:anywhere}
+.trackInfo h3{font-size:18px;line-height:1.4;margin-bottom:8px}
+#tracker .trackInfo a{white-space:normal;font-size:13px;padding:6px 8px}
+#tracker .trackInfo p+p{margin-top:8px}
+@media(max-width:600px){
+ #tracker{padding:12px}
+ .trackRow{gap:6px;flex-wrap:wrap}.trackRow>div{flex-basis:100%}
+ .trackbar{gap:4px}.trackbar :is(a,button){font-size:13px;padding:8px}
+ #tracker .trackActions :is(a,button){font-size:13px;padding:7px}
+ .trackInfo{padding:12px}
+}
 </style>
 </head>
 <body>
@@ -245,6 +280,20 @@
       <button id="themeBtn" onclick="toggleTheme()">🌙 深色</button>
     </div>
   </header>
+<div class="trackbar" aria-label="已投稿件查询">
+  <button id="trackOpen" aria-haspopup="dialog">查稿 · 全部期刊</button>
+  <div id="quick" aria-label="常用查稿入口"></div>
+</div>
+<dialog id="tracker" aria-labelledby="trackTitle">
+  <div class="trackHead"><h2 id="trackTitle">已投稿件查询</h2><button id="closeTrack" aria-label="关闭查稿窗口">×</button></div>
+  <div id="trackSearch">
+    <input id="findTrack" aria-label="按刊名或简称查稿" type="search" placeholder="输入欧洲组合、JCTB、LAA 或刊名" autocomplete="off">
+    <p id="trackCount" role="status"></p>
+  </div>
+  <div id="trackContent"></div>
+  <p class="privacy">置顶只保存在本机。查稿请使用原投稿账号，勿在导航页输入稿号或专属链接。</p>
+</dialog>
+
 
   <div class="toolbar">
     <form class="search" id="searchForm">
@@ -579,6 +628,7 @@ function makeTile(it){
   if (it.desc){ const td = document.createElement('span'); td.className = 'td'; td.textContent = it.desc; tt.appendChild(td); }
   main.appendChild(ti); main.appendChild(tt);
   tile.appendChild(main);
+  if(it.id)tile.insertAdjacentHTML('beforeend', inlineTrack(it));
   return tile;
 }
 
@@ -623,7 +673,7 @@ tabs.forEach((tab, i) => {
     </table>
     <p id="empty" hidden>没有匹配的期刊，请更换关键词或重置筛选。</p>
   </div>
-  <p class="source">原表核查于 2026-12-22 · F 含编辑直拒，F、R、A 均从投稿日算起。红色标注为原表停收记录，未标注的期刊也需核实当前状态。</p>
+  <p class="source">点击刊名看期刊信息，点击查稿进入作者系统。原表核查于 2026-12-22 · F 含编辑直拒，F、R、A 均从投稿日算起。红色标注为原表停收记录，未标注的期刊也需核实当前状态。</p>
   <button id="back" hidden>↑ 返回筛选</button></section>
 
 `;
@@ -659,6 +709,125 @@ const journals = journalRows.map(([id,name,route,metric,cas,time,desc,url,alt])=
 const picks=new Set();
 let topic='',compare=false,visible=[];
 const routeText = j=>j.route.replace(/^(.)(.)/,'$1 · $2');
+const escaped = v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+const emCodes={1:'jctb',8:'laa',14:'jcta',16:'aam',19:'dcge',20:'discm',22:'jaco',24:'dam',26:'disopt',28:'gcom',35:'ffa',38:'amc',40:'jmaa',43:'joco',60:'mjom',63:'elscam',64:'jaa',70:'dmaa',80:'aejm',95:'tcs'};
+const logins={
+ 9:'mc.manuscriptcentral.com/psigma_submissions',25:'journals.uwyo.edu/index.php/ela/login',
+ 27:'pefmath.etf.bg.ac.rs/instructions-for-authors.html',46:'comb-opt.azaruniv.ac.ir/contacts',
+ 53:'cdm.ucalgary.ca/index.php/cdm/login',67:'imi.pmf.kg.ac.rs/kjm/en/index.php?page=online-submission',
+ 82:'periodicos.uem.br/ojs/index.php/BSocParanMat/login',
+ 12:'alco.centre-mersenne.org/ojs/login',13:'www.combinatorics.org/ojs/index.php/eljc/login',18:'igt.centre-mersenne.org/ojs/',
+ 29:'amc-journal.eu/index.php/amc/login',42:'www.dmgt.uz.zgora.pl/secure/login.php',45:'manager.episciences.org/dmtcs',
+ 47:'secure.ele-math.com/login',48:'www.jgaa.info/index.php/jgaa/login',51:'adam-journal.eu/index.php/ADAM/login',
+ 59:'filomat.pmf.ni.ac.rs/filomat/login',68:'admjournal.luguniv.edu.ua/index.php/adm/login',71:'www.ejgta.org/index.php/ejgta/login',
+ 85:'jms.acta.sapientia.ro/acta-inf/login',86:'jacodesmath.com/index.php/jacodesmath/login',97:'mc.manuscriptcentral.com/nws'
+};
+const cnNames='组合理论杂志B|组合数学|组合数学进展|图论杂志 图论学报|组合理论|离散数学|欧洲组合 欧组 欧洲组合数学 欧洲组合杂志|线性代数及其应用 线性代数与应用|数学论坛|随机结构与算法|组合概率与计算|代数组合|电子组合 组合数学电子杂志|组合理论杂志A|离散分析|应用数学进展|矩阵分析与应用|图论创新|离散与计算几何|离散数学|组合年鉴|代数组合杂志|线性与多线性代数|离散应用数学|电子线性代数|离散优化|应用分析与离散数学|图与组合 图和组合|当代数学|组合杂志|组合设计|设计编码与密码|数学学报英文版|洛塔林组合|有限域及其应用|计算与应用数学|马来西亚数学会通报|应用数学与计算|数学前沿|数学分析与应用|代数集刊|图论讨论|组合优化|澳大利亚组合|离散数学与理论计算机|组合优化通讯|算子与矩阵|图算法与应用|应用数学与计算|数学方程|离散与应用数学|运筹学|离散数学贡献|图的理论与应用|台湾数学|印度纯粹与应用数学|数学结果|捷克斯洛伐克数学|菲洛马特|地中海数学|数学札记|数学研究|计算与应用数学|代数及其应用|落基山数学|韩国数学会通报|克拉古耶瓦茨数学|代数与离散数学|投影数学|离散数学算法与应用|图论及应用电子杂志|特殊矩阵|图与组合|离散数学快报|数学化学|枚举组合|分析组合|整数序列|墨西哥数学会通报|亚欧数学|阿根廷数学|巴拉那数学|电子数学|数学贡献|信息学|代数组合离散结构|美国组合|组合及其应用|美国数学科学研究所|数学 MDPI|计算 SICOMP|计算机学会 JACM|算法 TALG|算法|理论计算机 TCS|网络|网络科学|复杂网络|序理论'.split('|');
+const allJournals=[...journals,...tabs[1].groups[0].items];
+const byId=id=>allJournals[id-1];
+function channel(j){
+ const i=j.id;
+ if([25,53,82].includes(i))return ['期刊登录页','https://'+logins[i],'使用原投稿账号登录期刊网站。此登录地址未完成访问验证，若打不开，请通过期刊首页的 Login 或确认邮件进入。'];
+ if([75,78,88].includes(i))return ['邮件投稿','','请搜索原投稿邮件或稿号，在原邮件会话中查看编辑部回信。若需询问进度，请沿用原邮件主题并附稿号。'];
+ if(i===7||i===55)return ['EditFlow','', '打开原投稿确认邮件，点击专属状态链接（status link），可查看稿件进度或提交修改稿。公开的新稿页面不能查询已有稿件。'];
+ if(emCodes[i])return ['Editorial Manager','https://www.editorialmanager.com/'+emCodes[i]+'/', '使用投稿账号选择 Author Login，在 Author Main Menu 查看 Submissions Being Processed 或相应稿件文件夹。'];
+ if(logins[i])return ['期刊作者系统','https://'+logins[i],'登录后进入作者工作台，在已有稿件列表中查看状态。'];
+ if(j.url.includes('springer.com/')||[58,79].includes(i))return ['Springer Nature','https://link.springernature.com/home/','在 Your research 中查看 Submissions。旧系统稿件请使用原确认邮件的入口。'];
+ if(j.url.includes('wiley.com/'))return ['Wiley Authors','https://authors.wiley.com/','使用投稿邮箱登录，在作者工作台查看稿件。若原信指定其他系统，请使用信中链接。'];
+ if([6,17,91].includes(i))return ['SIAM','https://peerreview.siam.org/','选择原投稿期刊，登录作者账号查看稿件。'];
+ if([23,73].includes(i))return ['Taylor & Francis','https://rp.tandfonline.com/','适用于 Submission Portal 稿件。若原信指定其他系统，请以原信为准。'];
+ if(i===90)return ['MDPI SuSy','https://susy.mdpi.com/','登录后查看已投稿件列表。'];
+ if(i===89)return ['AIMS Press','https://aimspress.jams.pub/','登录原投稿账号后查看作者稿件。'];
+ if([3,15].includes(i))return ['Scholastica','https://scholasticahq.com/','若通过 Scholastica 投稿，登录后进入作者工作台。'];
+ return ['从确认邮件查稿','','尚未核实独立的作者查稿入口。请在投稿邮箱中搜索英文刊名，打开投稿确认邮件，按信中说明查询。若通过邮件投稿，可用原邮件联系编辑部。'];
+}
+allJournals.forEach((j,k)=>{
+ j.id=k+1;
+ j.alias=(j.alias||'')+' '+cnNames[k];
+ [j.platform,j.portal,j.tip]=channel(j);
+});
+const tracker=$('tracker'), finder=$('findTrack'), content=$('trackContent');
+let pinned=[7,1,8,20];
+try{
+ const saved=JSON.parse(localStorage.getItem('acad-pins'));
+ if(Array.isArray(saved))pinned=[...new Set(saved.filter(i=>Number.isInteger(i)&&byId(i)))];
+}catch{}
+function outbound(url,label,cls=''){
+ return `<a class="${cls}" href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${escaped(label)}</a>`;
+}
+function trackButton(j,label,cls=''){
+ return j.portal&&j.platform!=='期刊登录页'?outbound(j.portal,label+' ↗',cls):`<button class="${cls}" data-guide="${j.id}">${escaped(label)}</button>`;
+}
+function pinLabel(id){return pinned.includes(id)?'取消置顶':'置顶'}
+function pinButton(id){
+ return `<button class="pin" data-pin="${id}" aria-pressed="${pinned.includes(id)}">${pinLabel(id)}</button>`;
+}
+function showQuick(){
+ $('quick').innerHTML=pinned.map(i=>trackButton(byId(i),(i===7?'欧洲组合':(shortNames[i]||byId(i).name).split(' EJC')[0])+' 查稿')).join('');
+}
+function trackList(){
+
+ $('trackSearch').hidden=false;
+ const query=finder.value.trim().toLowerCase().split(/\s+/);
+ const hits=allJournals.filter(j=>query.every(q=>[j.name,j.alias,j.platform].join(' ').toLowerCase().includes(q)));
+ if(!finder.value.trim())hits.sort((a,b)=>(pinned.includes(a.id)?pinned.indexOf(a.id):100)-(pinned.includes(b.id)?pinned.indexOf(b.id):100));
+ $('trackCount').textContent=hits.length?hits.length+' 刊 · 置顶后可从页首直接打开':'未找到期刊，请换用英文刊名或简称。';
+ content.innerHTML=hits.map(j=>`<div class="trackRow"><div><b>${escaped(j.name)}</b><small>${j.id===7?'欧洲组合 · ':''}${j.platform}${j.portal?'':' · 邮件查稿'}</small></div>
+ ${j.portal&&j.platform!=='期刊登录页'?trackButton(j,'作者登录','primary'):''}<button data-guide="${j.id}" class="${j.portal?'':'primary'}">${j.portal?(j.platform==='期刊登录页'?'登录指引':'指引'):'邮件查稿'}</button>${pinButton(j.id)}</div>`).join('');
+ content.scrollTop=0;
+}
+function trackDetail(id){
+
+ const j=byId(id);
+ $('trackSearch').hidden=true;
+ const mail='https://mail.google.com/mail/u/0/#search/'+encodeURIComponent('"'+j.name+'"');
+ content.innerHTML=`<div class="trackActions"><button id="allTracks">← 全部期刊</button>${pinButton(id)}</div>
+ <div class="trackInfo"><h3>${escaped(j.name)}</h3><p><b>${j.platform}</b></p><p>${escaped(j.tip)}</p>
+ ${j.portal?'<div class="trackActions">'+outbound(j.portal,'进入作者系统 ↗','primary')+'</div>':''}
+ <div class="trackActions">${outbound(mail,'在 Gmail 搜刊名 ↗',j.portal?'':'primary')}<button id="copyName">复制英文刊名</button></div>
+ <p>其他邮箱可粘贴刊名搜索，或直接搜索稿号。${j.platform==='EditFlow'?'也可搜索发件人域名 msp.org。专属链接请勿分享。':''}</p>
+ ${id===7?'<p>找不到邮件或链接失效？请联系 EditFlow 支持 <strong>editflow@msp.org</strong>，说明刊名和稿件信息。</p>':''}</div>
+ <div class="trackActions">${outbound(j.url,'查看期刊信息 ↗')}${id===7?outbound('https://ef.msp.org/submit/els_ejc','EditFlow 官方说明 ↗'):''}</div>`;
+ content.scrollTop=0;
+ $('allTracks').onclick=()=>{trackList();finder.focus()};
+ $('copyName').onclick=async e=>{
+  try{await navigator.clipboard.writeText(j.name);e.target.textContent='已复制'}catch{
+   const range=document.createRange();range.selectNodeContents(content.querySelector('h3'));
+   const selection=getSelection();selection.removeAllRanges();selection.addRange(range);e.target.textContent='已选中，请复制';
+  }
+ };
+}
+function openTrack(id=0){
+ finder.value='';
+ if(id)trackDetail(id);else trackList();
+ if(!tracker.open)tracker.showModal();
+ if(!id)finder.focus();
+}
+$('trackOpen').onclick=()=>openTrack();
+$('closeTrack').onclick=()=>tracker.close();
+finder.oninput=trackList;
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button');
+ if(!btn)return;
+ if(btn.dataset.guide){
+  const id=Number(btn.dataset.guide);
+  if(tracker.open)trackDetail(id);else openTrack(id);
+ }
+ if(btn.dataset.pin){
+  const id=Number(btn.dataset.pin);
+  pinned=pinned.includes(id)?pinned.filter(n=>n!==id):[id,...pinned];
+  try{localStorage.setItem('acad-pins',JSON.stringify(pinned))}catch{}
+  showQuick();btn.textContent=pinLabel(id);btn.setAttribute('aria-pressed',String(pinned.includes(id)));
+ }
+});
+showQuick();
+
+function inlineTrack(j){
+ return trackButton(j,j.platform==='期刊登录页'?'登录指引':j.portal?'查稿':'邮件查稿','trackMini');
+}
+document.querySelectorAll('#panels .panel:nth-child(2) .tile').forEach((tile,k)=>{
+ tile.insertAdjacentHTML('beforeend',inlineTrack(byId(k+91)));
+});
 const optionList = (id,values)=>values.forEach(v=>$(id).add(new Option(v,v)));
 optionList('tier',['S','A','A−','B','C','D']);
 optionList('quart',['Q1','Q2','Q3','Q4','ESCI']);
@@ -670,7 +839,7 @@ for(const [code,label] of [['','全部方向'],...Object.entries(topics)]){
   b.onclick=()=>{topic=code;compare=false;draw()};
   $('routes').append(b);
 }
-const escaped = v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+
 function draw(){
   const words=$('jq').value.toLowerCase().trim().split(/\s+/);
   const tier=$('tier').value, q=$('quart').value, cas=$('cas').value, notice=$('notice').value;
@@ -688,7 +857,7 @@ function draw(){
   $('rows').innerHTML=visible.map(j=>`<tr class="${picks.has(j.id)?'picked':''}">
     <td><input type="checkbox" aria-label="对比 ${escaped(j.name)}" value="${j.id}" ${picks.has(j.id)?'checked':''}></td>
     <td>${j.id} <b data-tier="${j.tier}">${j.tier}</b></td>
-    <td><a href="${escaped(j.url)}" target="_blank" rel="noopener noreferrer">${escaped(j.name)}</a></td>
+    <td><a href="${escaped(j.url)}" target="_blank" rel="noopener noreferrer">${escaped(j.name)}</a>${inlineTrack(j)}</td>
     <td data-key="研究方向" title="${escaped([...j.route].map(c=>topics[c]).filter(Boolean).join('、'))}">${routeText(j)}</td>
     <td data-key="JIF / JCR">${j.impact}</td><td data-key="CAS">${j.cas}</td>
     <td data-key="审稿时间">${j.duration}</td>
@@ -751,7 +920,7 @@ filter.addEventListener('input', filterLinks);
 function showTab(i){
   document.body.classList.toggle('reading', i === 1);
   if (i !== 1 && location.hash === '#journals') history.replaceState(null,'',location.pathname + location.search);
-  if (i === 1 && location.hash !== '#journals') history.replaceState(null,'','#journals');
+  if (i === 1 && !location.hash.startsWith('#track') && location.hash !== '#journals') history.replaceState(null,'','#journals');
   filter.value = '';
   filterLinks();
   document.querySelectorAll('.tab').forEach((t, j) => { t.classList.toggle('active', j === i); t.setAttribute('aria-pressed', String(j === i)); });
@@ -762,7 +931,21 @@ let savedSection;
 try { savedSection = localStorage.getItem('acad-section'); } catch {}
 if (savedSection === '期刊官网') savedSection = '选刊指南';
 showTab(location.hash === '#journals' ? 1 : Math.max(0, tabs.findIndex(t => t.title === savedSection)));
-window.addEventListener('hashchange',()=>showTab(location.hash === '#journals' ? 1 : 0));
+routeTrack();
+function routeTrack(){
+ const match=location.hash.match(/^#track(?:-(\d+))?$/);
+ if(!match)return false;
+ const id=Number(match[1]||0);
+ openTrack(byId(id)?id:0);return true;
+}
+tracker.addEventListener('close',()=>{
+ if(location.hash.startsWith('#track'))history.replaceState(null,'',location.pathname+location.search+(document.body.classList.contains('reading')?'#journals':''));
+});
+window.addEventListener('hashchange',()=>{
+ if(routeTrack())return;
+ if(tracker.open)tracker.close();
+ showTab(location.hash === '#journals'?1:0);
+});
 
 /* ---------- 搜索 ---------- */
 const engines = {
@@ -785,6 +968,7 @@ document.getElementById('searchForm').addEventListener('submit', e => {
 
 /* 快捷键：/ 聚焦，Esc 取消 */
 document.addEventListener('keydown', e => {
+  if (tracker.open)return;
   if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
     e.preventDefault(); document.getElementById('q').focus();
   }
