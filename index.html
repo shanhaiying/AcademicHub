@@ -9,10 +9,10 @@
 <style>
   :root{
     --bg:#f3f5f9; --card:#ffffff; --card-hover:#eef2f9; --text:#1c2733; --sub:#5a6a7e; --faint:#8b98a9;
-    --accent:#1f5ab8; --accent-strong:#173f85; --accent-soft:#e8effc; --accent-border:#c7d8f3;
+    --accent:#164756; --accent-strong:#173f85; --accent-soft:#e8effc; --accent-border:#c7d8f3;
     --border:#e1e7f0; --shadow:0 1px 2px rgba(25,45,80,.04),0 8px 24px rgba(25,45,80,.07);
     --gold-bg:#f7eccb; --gold-tx:#7a5a10; --gold-bd:#e3cf96;
-    --blue-bg:#e3ecfc; --blue-tx:#1f5ab8; --blue-bd:#c3d6f5;
+    --blue-bg:#e3ecfc; --blue-tx:#164756; --blue-bd:#c3d6f5;
     --teal-bg:#dcf3ef; --teal-tx:#0e7a6b; --teal-bd:#b4e2da;
     --green-bg:#e4f2e4; --green-tx:#2f7d3a; --green-bd:#c3e2c6;
     --slate-bg:#e8edf4; --slate-tx:#52617a; --slate-bd:#cfd9e6;
@@ -109,6 +109,117 @@
     .grid{grid-template-columns:1fr 1fr}
   }
   @media(max-width:440px){.grid{grid-template-columns:1fr}}
+:root{--bg:#f6f7f4;--accent:#164956;--accent-strong:#0c3444;--accent-soft:#e4f1ed;--accent-border:#b9d7d2;--border:#dae4e2;--faint:#60757b;--alert:#ac3828}
+[data-theme="dark"]{--accent:#83d6c8;--accent-soft:#17383d;--accent-border:#315356;--alert:#ffab99;--faint:#a4b7bf}
+.wrap{max-width:1420px}
+.toolbar{position:static}
+.brand h1{color:var(--accent);font-size:26px}
+.tab.active,.search button,.search button:hover,.tab.active:hover{background:#163f50;color:white;border-color:#163f50}
+.feature{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px;padding:18px 21px;background:#153f50;color:#e2f4f0;border-radius:12px;text-decoration:none;font-size:14px}
+.feature b{color:white;font-size:17px}.feature strong{color:#aeebd9}.feature:hover strong{text-decoration:underline}
+.reading .wrap{max-width:1600px}
+.reading .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:0}
+.reading .tabs{order:-1;flex:1 0 100%}
+.reading .directory{flex:1;min-width:260px;margin:0!important}
+.reading .search{flex:1.35;margin:0;min-width:0;padding:3px 5px}
+.reading .search input{min-width:0}
+#guide{margin:25px 0 38px}
+.ghead,.summary,.fields,#routes{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ghead{justify-content:space-between;align-items:baseline;margin:0 0 16px;color:var(--accent)}
+.edition{font:600 12px/1.6 "Segoe UI",sans-serif;letter-spacing:1.3px;color:var(--sub)}
+.ghead h2{font-size:clamp(23px,2.4vw,34px);letter-spacing:.02em;margin-top:4px}
+.ghead details{font-size:14px;line-height:1.8}
+.ghead details[open]{width:100%;padding:14px 18px;border-radius:10px;background:var(--accent-soft)}
+.ghead summary{cursor:pointer;font-weight:600}.ghead p{margin-top:6px;color:var(--text)}
+.controls{background:var(--card);border:1px solid var(--border);padding:14px;border-radius:12px}
+#guide :is(button,select,input[type=search]){background:var(--card);border:1px solid var(--border);padding:8px 11px;border-radius:7px;color:var(--text);font:inherit;font-size:14px;cursor:pointer;min-height:37px}
+#guide #jq{cursor:text;flex:1;min-width:220px}
+#guide button:hover:not(:disabled){border-color:var(--accent)}
+#guide button[aria-pressed=true],#guide #export{background:#106454;color:#fff;border-color:#106454}
+#guide button:disabled{opacity:.56;cursor:default}
+#routes button{border-color:transparent;background:var(--bg)}
+#routes button:not(:first-child)::before{content:attr(data-code);margin-right:7px;font-weight:bold}
+.fields{margin-top:12px}
+.summary{font-size:13px;color:var(--sub);margin:14px 0 10px}
+.summary strong{font-size:16px;color:var(--accent);font-variant-numeric:tabular-nums}
+.summary span{margin-right:auto}
+.sheet{border:1px solid var(--border);border-radius:10px;background:var(--card)}
+.sheet table{width:100%;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums}
+.sheet th{position:sticky;top:0;z-index:1;background:#163f50;color:white;font-weight:600;padding:12px 6px;white-space:nowrap}
+.sheet th:first-child{border-radius:9px 0 0 0}.sheet th:last-child{border-radius:0 9px 0 0}
+.sheet th small{display:block;color:#cce2e6;font-weight:400;margin-top:2px}
+.sheet td{padding:12px 7px;line-height:1.55;text-align:center;color:var(--sub);border-bottom:1px solid var(--border)}
+.sheet td:nth-child(2){white-space:nowrap}
+.sheet td:nth-child(3),.sheet th:nth-child(3){width:25%;text-align:left}
+.sheet td:nth-child(8),.sheet th:nth-child(8){width:24%;text-align:left}
+.sheet td:nth-child(4){min-width:66px;color:var(--accent);font-weight:600}
+.sheet td:nth-child(5),.sheet td:nth-child(7){color:var(--text)}
+.sheet tr:nth-child(even){background:var(--bg)}
+.sheet tr:hover,.sheet tr.picked{background:var(--accent-soft)}
+.sheet input{width:18px;height:18px;accent-color:#126553;cursor:pointer;vertical-align:middle}
+.sheet a{color:var(--text);font-weight:600;text-decoration:none}
+.sheet a:hover{text-decoration:underline;color:var(--accent)}
+.sheet td.warning{color:var(--alert);font-weight:600}
+[data-tier]{display:inline-block;border-radius:5px;color:white;min-width:27px;font-size:13px;padding:2px 3px;background:#153f50;margin-left:4px}
+[data-tier=A]{background:#126553}[data-tier="A−"]{background:#435789}[data-tier=B]{background:#735a28}[data-tier=C]{background:#615d50}[data-tier=D]{background:#893e49}
+.source,#empty{color:var(--sub);font-size:13px;line-height:1.8;margin:14px 0}#empty{text-align:center;padding:20px}
+@media(max-width:1050px){
+ .sheet,.sheet table,.sheet tbody{display:block;background:none;border:none}
+ .sheet thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .sheet tbody{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:10px}
+ .sheet tr,.sheet tr:nth-child(even){display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto 1fr;align-content:start;position:relative;border:1px solid var(--border);background:var(--card);padding:12px;border-radius:10px;gap:6px}
+ .sheet tr.picked{border-color:var(--accent);background:var(--accent-soft)}
+ .sheet tr td:nth-child(n){width:auto;text-align:left;padding:0;border:none;font-size:13px}
+ .sheet td:first-child{position:absolute;right:14px;top:15px}
+ .sheet td:nth-child(2){grid-column:1/-1}
+ .sheet tr td:nth-child(3){grid-column:1/-1;font-size:16px}
+ .sheet td[data-key]::before{content:attr(data-key);display:block;color:var(--sub);font-size:12px;font-weight:400}
+ .sheet tr td:nth-child(8){grid-column:1/-1;border-top:1px solid var(--border);padding-top:7px}
+ .summary span{order:5;width:100%}
+ .summary strong{margin-right:auto}
+}
+@media(max-width:760px){
+ .wrap{padding:14px 12px 40px}
+ .reading .search{flex:1 0 100%}
+ .reading .directory{min-width:0}
+ .reading .toolbar{gap:8px}
+ .tabs{flex-wrap:nowrap;overflow:auto;max-width:100%;padding-bottom:3px}
+ .tab{flex-shrink:0;padding:8px 10px}
+ .brand p{display:none}
+ .brand h1{font-size:20px}
+ .brand svg{width:32px;height:32px}
+ header{gap:6px}.brand{gap:6px}
+ #themeBtn{padding:6px 8px}
+ .controls{padding:10px}
+ #guide #jq{flex-basis:100%;min-width:0}
+ .fields select,.fields button{flex:1 0 45%;min-width:0;width:45%}
+ #routes{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ #guide #routes button{font-size:13px;padding:6px 2px}
+ #guide .summary button{font-size:12px;padding:6px 8px}
+ #guide{margin:16px 0}
+ .feature span{line-height:1.9}.feature b{display:block}
+}
+.reading .panel{animation:none}
+.tab{white-space:nowrap;flex:none}
+#guide #expand{display:none}
+#back{position:fixed;right:18px;bottom:22px;z-index:3;box-shadow:var(--shadow)}
+#guide #back{background:#164756;color:#fff;border:none}
+@media(max-width:760px){
+ .reading .tabs{width:100%;flex:0 0 100%}
+ .reading .search{flex-wrap:nowrap}.reading .search input{flex:1;order:0}.reading .search select{max-width:35%;padding:6px 2px}.reading .search button{padding:7px 9px}
+ .reading .toolbar{padding-bottom:6px}
+ #guide #expand{display:block}
+ #guide .fields{margin-top:0;flex-wrap:wrap}
+ #guide .fields #jq{flex:1;min-width:0}
+ #guide .controls:not(.open) :is(#routes,select,#clear){display:none}
+ #guide .controls.open #routes{margin-bottom:10px}
+ #guide .controls.open .fields #jq{flex-basis:65%}
+ #guide .controls.open #expand{flex:0 0 auto}
+ #guide #expand{flex:0 0 auto;width:auto}
+ .reading .toolbar:focus-within .search:focus-within{display:flex}
+}
+
+
 </style>
 </head>
 <body>
@@ -117,7 +228,7 @@
   <header>
     <div class="brand">
       <svg viewBox="0 0 32 32" aria-hidden="true">
-        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f5ab8"/><stop offset="1" stop-color="#7c4dff"/></linearGradient></defs>
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#164756"/><stop offset="1" stop-color="#15927f"/></linearGradient></defs>
         <rect x="2" y="2" width="28" height="28" rx="8" fill="url(#lg)"/>
         <g stroke="#fff" stroke-width="1.8"><circle cx="11" cy="11" r="2.6" fill="#fff"/><circle cx="21" cy="11" r="2.6" fill="#fff"/><circle cx="16" cy="22" r="2.6" fill="#fff"/><path d="M11 11 L21 11 M11 11 L16 22 M21 11 L16 22" fill="none"/></g>
       </svg>
@@ -167,6 +278,98 @@
 </div>
 
 <script>
+const journalRows = [
+  [1, "Journal of Combinatorial Theory, Series B", "G", "1.3Q1", "1/2T", "39/308/433", "图论重要问题，长文门槛更高", "https://www.sciencedirect.com/journal/journal-of-combinatorial-theory-series-b", "JCTB"],
+  [2, "Combinatorica", "GP", "1.3Q1", "2/2", "-", "组合学突破，须有广泛意义", "https://link.springer.com/journal/493", ""],
+  [3, "Advances in Combinatorics", "GP", "-", "-", "-", "图与超图的强结果，免作者费", "https://www.advancesincombinatorics.com/", ""],
+  [4, "Journal of Graph Theory", "G", "1.0Q2", "2/2", "83m", "谱极值、禁子图与结构定理", "https://onlinelibrary.wiley.com/journal/10970118", ""],
+  [5, "Combinatorial Theory", "GA", "1.4Q1E", "-", "-", "禁偶圈谱极值，须备匿名稿", "https://escholarship.org/uc/combinatorial_theory", ""],
+  [6, "SIAM Journal on Discrete Mathematics", "GM", "1.0Q2", "2/2", "-", "明列谱图论与组合矩阵论", "https://www.siam.org/publications/siam-journals/siam-journal-on-discrete-mathematics/", "SIAM J. Discrete Math."],
+  [7, "European Journal of Combinatorics", "GA", "1.1Q2", "2/2", "-", "禁子式与极值，避免密集投稿", "https://www.sciencedirect.com/journal/european-journal-of-combinatorics", "European J. Combinatorics"],
+  [8, "Linear Algebra and its Applications", "MG", "1.1Q2", "3/3", "1/109/189", "树谱、谱极值与张量谱常见", "https://www.sciencedirect.com/journal/linear-algebra-and-its-applications", "Linear Algebra & Appl."],
+  [9, "Forum of Mathematics, Sigma", "GA", "1.3Q1", "2/2T", "-", "设离散数学组，先核 OA 资助或减免", "https://www.cambridge.org/core/journals/forum-of-mathematics-sigma", "Forum Math. Sigma"],
+  [10, "Random Structures & Algorithms", "PG", "1.1Q2", "3/3", "33m", "随机图谱、谱隙与概率方法", "https://onlinelibrary.wiley.com/journal/10982418", ""],
+  [11, "Combinatorics, Probability and Computing", "GP", "0.9Q2", "3/3", "-", "概率组合与随机正则图谱", "https://www.cambridge.org/core/journals/combinatorics-probability-and-computing", "Combin. Probab. Comput."],
+  [12, "Algebraic Combinatorics", "AG", "1.1Q2E", "-", "-", "代数图论，须有实质代数内容", "https://alco.centre-mersenne.org/", ""],
+  [13, "Electronic Journal of Combinatorics", "GA", "0.9Q2", "3/4", "-", "图与超图谱，暂停至 1 月 15 日（年份未标）", "https://www.combinatorics.org/ojs/index.php/eljc", "Electron. J. Combin."],
+  [14, "Journal of Combinatorial Theory, Series A", "AG", "1.7Q1", "3/3", "12/152/289", "禁子式谱极值、超图独立数", "https://www.sciencedirect.com/journal/journal-of-combinatorial-theory-series-a", "JCTA"],
+  [15, "Discrete Analysis", "GP", "0.8Q2", "4/4", "-", "拟随机图与分析方法，先传 arXiv", "https://discreteanalysisjournal.com/", ""],
+  [16, "Advances in Applied Mathematics", "AG", "1.2Q2", "3/3", "19/124/203", "谱刻画、图同构与谱极值", "https://www.sciencedirect.com/journal/advances-in-applied-mathematics", "Adv. in Applied Math."],
+  [17, "SIAM Journal on Matrix Analysis and Applications", "M", "2.6Q1", "2/2", "-", "逆谱与矩阵理论，须说明应用潜力", "https://www.siam.org/publications/siam-journals/siam-journal-on-matrix-analysis-and-applications/", "SIAM J. Matrix Analysis"],
+  [18, "Innovations in Graph Theory", "G", "-", "-", "-", "结构图论新刊，纯谱论文先例少", "https://igt.centre-mersenne.org/", ""],
+  [19, "Discrete & Computational Geometry", "AG", "0.7Q3", "4/4", "19m", "离散几何、向量着色与图实现", "https://link.springer.com/journal/454", ""],
+  [20, "Discrete Mathematics", "G", "1.1Q2", "3/4", "10/147/261", "偏图结构，慎投离散拉普拉斯算子稿", "https://www.sciencedirect.com/journal/discrete-mathematics", ""],
+  [21, "Annals of Combinatorics", "AG", "0.8Q3", "3/3", "15m", "近两卷谱图 3/104，含树谱", "https://link.springer.com/journal/26", ""],
+  [22, "Journal of Algebraic Combinatorics", "AG", "0.9Q2", "3/3", "21m", "代数图谱、图提升及谱刻画", "https://link.springer.com/journal/10801", "J. Algebraic Combinatorics"],
+  [23, "Linear and Multilinear Algebra", "MG", "0.9Q2", "4/4", "23/145", "图矩阵与超图张量，重线代贡献", "https://www.tandfonline.com/journals/glma20", "Linear & Multilinear Algebra"],
+  [24, "Discrete Applied Mathematics", "GC", "1.1Q3", "3/3", "19/165/256", "图优化、加权谱与超图谱界", "https://www.sciencedirect.com/journal/discrete-applied-mathematics", "Discrete Applied Math."],
+  [25, "Electronic Journal of Linear Algebra", "MG", "0.9Q2", "4/4", "-", "图矩阵与超图谱，暂停收稿，预计最迟 2027 年 2 月恢复", "https://journals.uwyo.edu/index.php/ela", "Electron. J. Linear Algebra"],
+  [26, "Discrete Optimization", "CG", "0.8Q3", "4/4", "2/127/466", "非正则图、独立数与谱优化", "https://www.sciencedirect.com/journal/discrete-optimization", ""],
+  [27, "Applicable Analysis and Discrete Mathematics", "GM", "1.4Q1", "3/3", "通常6个月内", "树谱、非正则图，不收小幅改进", "https://pefmath.etf.bg.ac.rs/", "Applicable Anal. & DM"],
+  [28, "Graphs and Combinatorics", "G", "0.7Q3", "4/4", "20m", "特征值与连通性、哈密顿性", "https://link.springer.com/journal/373", ""],
+  [29, "Ars Mathematica Contemporanea", "GA", "0.8Q2", "4/4", "-", "对称图、符号图与增益图", "https://amc-journal.eu/", "Ars Math. Contemporanea"],
+  [30, "Journal of Combinatorics", "GA", "0.4Q4E", "4/4", "-", "图覆盖与谱界，强调组合意义", "https://www.intlpress.com/site/pub/pages/journals/items/joc/_home/_main/index.php", ""],
+  [31, "Journal of Combinatorial Designs", "AG", "0.8Q2", "4/4", "14m", "组合设计、图分解与强正则图", "https://onlinelibrary.wiley.com/journal/15206610", ""],
+  [32, "Designs, Codes and Cryptography", "AG", "1.2Q2", "3/3", "3m", "有限几何、设计与代数图论", "https://link.springer.com/journal/10623", "Designs, Codes & Crypt."],
+  [33, "Acta Mathematica Sinica, English Series", "G综", "0.9Q2", "4/4", "-", "匹配与因子的谱条件、超图谱", "https://link.springer.com/journal/10114", ""],
+  [34, "Séminaire Lotharingien de Combinatoire", "AG", "-", "-", "-", "代数组合、生成树，常规稿可投", "https://www.mat.univie.ac.at/~slc/slcfirstpage.html", ""],
+  [35, "Finite Fields and Their Applications", "AG", "1.3Q1", "2/2", "8/131/240", "有限域构图，须有实质有限域内容", "https://www.sciencedirect.com/journal/finite-fields-and-their-applications", ""],
+  [36, "Computational and Applied Mathematics", "G综*", "2.3Q1", "3/3", "16m", "平面图极值、符号图与超图谱", "https://link.springer.com/journal/40314", ""],
+  [37, "Bulletin of the Malaysian Mathematical Sciences Society", "G综*", "1.2Q1", "3/3", "36m", "禁图谱极值、匹配与连通性", "https://link.springer.com/journal/40840", ""],
+  [38, "Applied Mathematics and Computation", "G综*", "3.2Q1", "2/2", "1/96/181", "禁图、图因子与超图谱半径", "https://www.sciencedirect.com/journal/applied-mathematics-and-computation", ""],
+  [39, "Frontiers of Mathematics", "G综", "0.7Q3", "4/4", "-", "超树、超图与禁扇图谱极值", "https://link.springer.com/journal/11464", ""],
+  [40, "Journal of Mathematical Analysis and Applications", "M综", "1.3Q1", "3/3", "8/104/162", "图上拉普拉斯谱，需有分析贡献", "https://www.sciencedirect.com/journal/journal-of-mathematical-analysis-and-applications", ""],
+  [41, "Algebra Colloquium", "AG", "0.3Q4", "4/4", "-", "同谱构造、树谱与超图谱极值", "https://www.worldscientific.com/worldscinet/ac", ""],
+  [42, "Discussiones Mathematicae Graph Theory", "G", "0.8Q2", "4/4", "-", "树的距离谱、超图谱，建议 ≤30 页", "https://www.dmgt.uz.zgora.pl/", "Discuss. Math. Graph Theory"],
+  [43, "Journal of Combinatorial Optimization", "CG", "0.8Q3", "4/4", "84m", "超图谱极值，宜突出优化问题", "https://www.springer.com/journal/10878", "J. Combinatorial Optimization"],
+  [44, "Australasian Journal of Combinatorics", "GA", "0.5Q3E", "4/4", "-", "初筛严格，参数微调易被拒", "https://ajc.maths.uq.edu.au/", "Australas. J. Combin."],
+  [45, "Discrete Mathematics & Theoretical Computer Science", "GC", "0.6Q3", "4/4", "-", "树谱与匹配，先存 arXiv 或 HAL", "https://dmtcs.episciences.org/", "Discrete Math. & Theor. CS"],
+  [46, "Communications in Combinatorics and Optimization", "GC", "0.8Q2E", "4/4", "-", "组合优化与谱半径界，免作者费", "https://comb-opt.azaruniv.ac.ir", ""],
+  [47, "Operators and Matrices", "MG", "0.7Q3", "4/4", "-", "拉普拉斯谱与超图谱，APC €800", "https://oam.ele-math.com/", ""],
+  [48, "Journal of Graph Algorithms and Applications", "GC", "-", "-", "-", "须有图算法、图绘制或复杂性贡献", "https://www.jgaa.info/index.php/jgaa/index", ""],
+  [49, "Journal of Applied Mathematics and Computing", "M综", "3.0Q1", "2/2", "13m", "距离谱、加权树谱与主特征值", "https://link.springer.com/journal/12190", ""],
+  [50, "Aequationes mathematicae", "G综", "0.9Q2", "3/3", "4m", "非正则图与生成子图的谱条件", "https://link.springer.com/journal/10", ""],
+  [51, "The Art of Discrete and Applied Mathematics", "GA", "-", "-", "-", "符号图、超图谱，免作者费", "https://sdams.si/en/adam", ""],
+  [52, "RAIRO - Operations Research", "CG", "1.5Q4", "4/4", "-", "韧度、因子与匹配，宜有优化意义", "https://www.rairo-ro.org/", ""],
+  [53, "Contributions to Discrete Mathematics", "GA", "0.7Q3", "4/4", "-", "等能图与图覆盖，暂停收稿，恢复日期未定", "https://cdm.ucalgary.ca/", "Contrib. to Discrete Math."],
+  [54, "Theory & Applications of Graphs", "GA", "-", "-", "-", "混合图谱与零迫数，免作者费", "https://digitalcommons.georgiasouthern.edu/tag/", ""],
+  [55, "Taiwanese Journal of Mathematics", "G综", "1.1Q2", "4/4", "-", "树谱与超图谱，编辑初筛严格", "https://www.twjm.org/", ""],
+  [56, "Indian Journal of Pure and Applied Mathematics", "G综*", "0.7Q3", "4/4", "54m", "超图谱、阈值图与特征值重数", "https://link.springer.com/journal/13226", ""],
+  [57, "Results in Mathematics", "G综", "1.1Q2", "3/3", "65m", "外平面图次大特征值与环图谱", "https://link.springer.com/journal/25", ""],
+  [58, "Czechoslovak Mathematical Journal", "G综", "0.4Q4", "4/4", "-", "距离谱、重数与拉普拉斯谱比", "https://www.math.cas.cz/index.php/library/journal/2/home", ""],
+  [59, "Filomat", "G综", "1.0Q2", "4/4", "-", "谱极值与因子，因积稿自 2026 年 10 月 26 日起暂停收稿", "https://filomat.pmf.ni.ac.rs/filomat/index", ""],
+  [60, "Mediterranean Journal of Mathematics", "M综", "1.2Q1", "2/2", "18m", "图能量、图上边值与特征值", "https://link.springer.com/journal/9", ""],
+  [61, "Mathematical Notes", "G综", "0.6Q3", "4/4", "-", "三圈图谱极值，英文原稿可投", "https://www.pleiades.online/en/journal/matnt/", ""],
+  [62, "Ricerche di Matematica", "M综*", "0.8Q2", "4/4", "11m", "图的距离谱、图运算与图能量", "https://link.springer.com/journal/11587", ""],
+  [63, "Journal of Computational and Applied Mathematics", "MC", "2.4Q1", "2/2", "12/106/200", "图矩阵逆谱算法与大图渐近谱", "https://www.sciencedirect.com/journal/journal-of-computational-and-applied-mathematics", ""],
+  [64, "Journal of Algebra and Its Applications", "AG", "0.5Q3", "4/4", "-", "群图、环图与图谱，须有代数内容", "https://www.worldscientific.com/worldscinet/jaa", ""],
+  [65, "Rocky Mountain Journal of Mathematics", "G综", "0.8Q3", "4/4", "-", "树谱，模板 ≤30 页，积压约 2.5 年", "https://projecteuclid.org/journals/rocky-mountain-journal-of-mathematics", ""],
+  [66, "Bulletin of the Korean Mathematical Society", "G综", "0.4Q4", "4/4", "-", "奇因子、匹配与整谱图", "https://bkms.kms.or.kr/", ""],
+  [67, "Kragujevac Journal of Mathematics", "G综", "0.7Q3E", "4/4", "-", "同谱图与树谱，用刊物模板", "https://imi.pmf.kg.ac.rs/kjm/en/", ""],
+  [68, "Algebra and Discrete Mathematics", "AG", "0.4Q4E", "4/4", "-", "同谱构造、无限图与邻接算子", "https://admjournal.luguniv.edu.ua/index.php/adm", ""],
+  [69, "Proyecciones Journal of Mathematics", "G综*", "-", "-", "-", "明列谱图论，主特征值，免作者费", "https://www.scielo.cl/scielo.php?lng=en&pid=0716-0917&script=sci_serial", ""],
+  [70, "Discrete Mathematics, Algorithms and Applications", "GC", "0.5Q4E", "4/4", "-", "加权超图与图类谱界", "https://www.worldscientific.com/worldscinet/dmaa", ""],
+  [71, "Electronic Journal of Graph Theory and Applications", "G", "0.6Q3E", "4/4", "-", "图谱与图构造，APC 200 美元", "https://www.ejgta.org/", "Electron. J. Graph Theory Appl."],
+  [72, "Special Matrices", "MG", "0.7Q3E", "4/4", "-", "明列谱图论，APC €1,050", "https://www.degruyterbrill.com/journal/key/spma/html", ""],
+  [73, "AKCE International Journal of Graphs and Combinatorics", "G", "0.9Q2", "3/3", "368/440", "特定图类谱极值，周期较长", "https://www.tandfonline.com/journals/uakc20", "AKCE Int. J. Graphs Comb."],
+  [74, "Discrete Mathematics Letters", "G", "0.7Q3E", "4/4", "目标3个月", "精短谱界，研究稿按模板 ≤8 页", "https://www.dmlett.com/", "Discrete Math. Letters"],
+  [75, "MATCH Communications in Mathematical and in Computer Chemistry", "化G", "2.1Q2", "2/2", "-", "图能量与分子图，须有化学联系", "https://match.pmf.kg.ac.rs/", "MATCH"],
+  [76, "Enumerative Combinatorics and Applications", "AG", "-", "-", "-", "图染色与树计数，须有枚举创新", "https://ecajournal.kms-ks.org/", ""],
+  [77, "Online Journal of Analytic Combinatorics", "AP", "-", "-", "-", "分析与组合交叉，纯谱稿慎投", "https://combinatorialpress.com/ojac/", ""],
+  [78, "Journal of Integer Sequences", "AG", "-", "4/4", "-", "图计数须联系整数序列，暂停收稿，期望 2027 年恢复", "https://cs.uwaterloo.ca/journals/JIS/", "J. Integer Sequences"],
+  [79, "Boletín de la Sociedad Matemática Mexicana", "G综", "0.9Q2E", "4/4", "7m", "图乘积、符号图和距离正则图", "https://boletin.math.org.mx/", ""],
+  [80, "Asian-European Journal of Mathematics", "G综", "0.5Q3E", "4/4", "-", "加权图与超图谱半径、图能量", "https://www.worldscientific.com/worldscinet/aejm", ""],
+  [81, "Revista de la Unión Matemática Argentina", "M综", "0.6Q3", "4/4", "-", "距离谱与同谱刻画，免作者费", "https://www.inmabb.criba.edu.ar/revuma/", ""],
+  [82, "Boletim da Sociedade Paranaense de Matemática", "G综", "0.6Q3E", "4/4", "-", "树谱与超图谱，注意专刊收费", "https://periodicos.uem.br/ojs/index.php/BSocParanMat/index", ""],
+  [83, "Electronic Journal of Mathematics", "G综", "-", "-", "-", "图能量与谱极值，免作者费", "https://shahindp.com/electronic-journal-of-mathematics/", ""],
+  [84, "Contributions to Mathematics", "M综", "0.9Q2E", "-", "-", "谱界短文，研究稿成刊 ≤10 页", "https://shahindp.com/contributions-to-mathematics/", ""],
+  [85, "Acta Universitatis Sapientiae, Informatica", "GC", "0.7Q4E", "4/4", "-", "禁图谱极值与距离拉普拉斯谱", "https://jms.acta.sapientia.ro/acta-inf", ""],
+  [86, "Journal of Algebra Combinatorics Discrete Structures and Applications", "AG", "-", "-", "5", "群图、环图与能量，免作者费", "https://jacodesmath.com/index.php/jacodesmath/index", ""],
+  [87, "American Journal of Combinatorics", "GM", "-", "-", "-", "符号图、增益图，双匿名且免费", "https://ajcombinatorics.org/", ""],
+  [88, "Bulletin of the Institute of Combinatorics and its Applications", "GA", "-", "-", "-", "图结构与构造，纯谱稿先例少", "https://bica.the-ica.org/BICA.php", ""],
+  [89, "AIMS Mathematics", "G综*", "1.8Q1", "3/3", "-", "树谱与匹配，APC 2,000 美元", "https://www.aimspress.com/journal/Math", ""],
+  [90, "Mathematics", "G综*", "2.3Q1", "4/4", "-", "有谱极值先例，APC 2,600 瑞郎", "https://www.mdpi.com/journal/mathematics", ""]
+];
 const tabs = [
   { icon:"📚", title:"文献检索", groups:[
     { icon:"🔍", name:"学术检索与开放出版", items:[
@@ -188,66 +391,17 @@ const tabs = [
     ]},
   ]},
 
-  { icon:"📬", title:"期刊官网",
-    note:'<div class="legend"><b>期刊按研究方向归类。</b>点击刊名访问官网，投稿前请查看该刊最新作者指南。</div>',
-    groups:[
-    { icon:"🕸️", name:"图论与组合数学", items:[
-      { icon:"📰", name:"JCTB", desc:"结构图论·极值图论（系列 B）", url:"https://www.sciencedirect.com/journal/journal-of-combinatorial-theory-series-b" },
-      { icon:"📘", name:"Combinatorica", desc:"组合数学与图论", url:"https://link.springer.com/journal/493" },
-      { icon:"📘", name:"Advances in Combinatorics", desc:"组合数学开放获取期刊", url:"https://www.advancesincombinatorics.com/" },
-      { icon:"📐", name:"Journal of Graph Theory", desc:"图论研究", url:"https://onlinelibrary.wiley.com/journal/10970118" },
-      { icon:"🏛️", name:"Combinatorial Theory", desc:"开放获取·组合综合", url:"https://escholarship.org/uc/combinatorial_theory" },
-      { icon:"🏛️", name:"SIAM J. Discrete Math.", desc:"离散数学·图算法·优化", url:"https://www.siam.org/publications/siam-journals/siam-journal-on-discrete-mathematics/" },
-      { icon:"🏛️", name:"European J. Combinatorics", desc:"组合数学·图论·设计", url:"https://www.sciencedirect.com/journal/european-journal-of-combinatorics" },
-      { icon:"🏛️", name:"Random Structures & Algorithms", desc:"随机图·概率组合·随机算法", url:"https://onlinelibrary.wiley.com/journal/10982418" },
-      { icon:"🏛️", name:"Combin. Probab. Comput.", desc:"概率与组合真正交叉", url:"https://www.cambridge.org/core/journals/combinatorics-probability-and-computing" },
-      { icon:"🏛️", name:"Algebraic Combinatorics", desc:"代数组合·表示论联系", url:"https://alco.centre-mersenne.org/" },
-      { icon:"🏛️", name:"Electron. J. Combin.", desc:"覆盖广·成熟组合成果（Diamond OA）", url:"https://www.combinatorics.org/ojs/index.php/eljc" },
-      { icon:"⚔️", name:"JCTA", desc:"代数组合·枚举·设计（系列 A）", url:"https://www.sciencedirect.com/journal/journal-of-combinatorial-theory-series-a" },
-      { icon:"📘", name:"Discrete Mathematics", desc:"图论·离散数学覆盖面广", url:"https://www.sciencedirect.com/journal/discrete-mathematics" },
-      { icon:"📘", name:"Annals of Combinatorics", desc:"《组合年鉴》(组合年刊)·代数·几何·枚举组合", url:"https://link.springer.com/journal/26" },
-      { icon:"📘", name:"J. Algebraic Combinatorics", desc:"代数组合·表示论·关联方案", url:"https://link.springer.com/journal/10801" },
-      { icon:"📘", name:"Journal of Combinatorics", desc:"专业组合数学成果", url:"https://www.intlpress.com/site/pub/pages/journals/items/joc/_home/_main/index.php" },
-      { icon:"📘", name:"Graphs and Combinatorics", desc:"传统图论与组合", url:"https://link.springer.com/journal/373" },
-      { icon:"📘", name:"Ars Math. Contemporanea", desc:"离散结构·跨领域交叉（Diamond OA）", url:"https://amc-journal.eu/" },
-      { icon:"🎯", name:"Discuss. Math. Graph Theory", desc:"纯图论·图参数·结构结果", url:"https://www.dmgt.uz.zgora.pl/" },
-      { icon:"🎯", name:"Australas. J. Combin.", desc:"成熟图论·枚举·组合（Diamond OA）", url:"https://ajc.maths.uq.edu.au/" },
-      { icon:"🎯", name:"Contrib. to Discrete Math.", desc:"离散数学完整专业工作", url:"https://cdm.ucalgary.ca/" },
-      { icon:"🎯", name:"Discrete Math. & Theor. CS", desc:"图算法·TCS 交叉（Diamond OA）", url:"https://dmtcs.episciences.org/" },
-      { icon:"📄", name:"AKCE Int. J. Graphs Comb.", desc:"图论与组合数学", url:"https://www.tandfonline.com/journals/uakc20" },
-      { icon:"📄", name:"Electron. J. Graph Theory Appl.", desc:"应用图论·专门图论成果", url:"https://www.ejgta.org/" },
-      { icon:"📄", name:"Discrete Math. Letters", desc:"离散数学短文", url:"https://www.dmlett.com/" },
-    ]},
-    { icon:"🧮", name:"矩阵与线性代数", items:[
-      { icon:"⚔️", name:"SIAM J. Matrix Analysis", desc:"矩阵分析·数值线代·谱", url:"https://www.siam.org/publications/siam-journals/siam-journal-on-matrix-analysis-and-applications/" },
-      { icon:"⚔️", name:"Linear Algebra & Appl.", desc:"谱图论·矩阵不等式·线代交叉", url:"https://www.sciencedirect.com/journal/linear-algebra-and-its-applications" },
-      { icon:"📘", name:"Linear & Multilinear Algebra", desc:"线代·多线性代数·矩阵理论", url:"https://www.tandfonline.com/journals/glma20" },
-      { icon:"🎯", name:"Electron. J. Linear Algebra", desc:"线性代数·矩阵理论", url:"https://journals.uwyo.edu/index.php/ela" },
-    ]},
-    { icon:"💻", name:"算法、优化与网络", items:[
-      { icon:"📘", name:"Discrete Applied Math.", desc:"图算法·组合优化·真实应用", url:"https://www.sciencedirect.com/journal/discrete-applied-mathematics" },
-      { icon:"📘", name:"J. Combinatorial Optimization", desc:"组合优化·近似算法·图算法", url:"https://www.springer.com/journal/10878" },
-      { icon:"💻", name:"SIAM J. Computing", desc:"理论计算机·图算法", url:"https://epubs.siam.org/journal/smjcat" },
-      { icon:"💻", name:"J. of the ACM", desc:"计算机科学理论", url:"https://jacm.acm.org/" },
-      { icon:"💻", name:"ACM Trans. Algorithms", desc:"算法设计与分析", url:"https://dl.acm.org/journal/talg" },
-      { icon:"💻", name:"Algorithmica", desc:"算法理论·应用", url:"https://link.springer.com/journal/453" },
-      { icon:"💻", name:"Theoret. Comput. Sci.", desc:"理论计算机综合", url:"https://www.sciencedirect.com/journal/theoretical-computer-science" },
-      { icon:"📈", name:"Discrete Optimization", desc:"离散优化模型·算法·复杂度", url:"https://www.sciencedirect.com/journal/discrete-optimization" },
-      { icon:"📈", name:"Networks", desc:"网络优化·网络流", url:"https://onlinelibrary.wiley.com/journal/10970037" },
-      { icon:"🌐", name:"Network Science", desc:"真实/复杂网络研究", url:"https://www.cambridge.org/core/journals/network-science" },
-      { icon:"🌐", name:"J. Complex Networks", desc:"复杂网络建模与分析", url:"https://academic.oup.com/comnet" },
-    ]},
-    { icon:"📐", name:"综合数学与相关方向", items:[
-      { icon:"📘", name:"Forum Math. Sigma", desc:"纯数学综合刊", url:"https://www.cambridge.org/core/journals/forum-of-mathematics-sigma" },
-      { icon:"⚔️", name:"Discrete Analysis", desc:"离散分析·加性组合", url:"https://discreteanalysisjournal.com/" },
-      { icon:"⚔️", name:"Adv. in Applied Math.", desc:"应用组合·特殊函数", url:"https://www.sciencedirect.com/journal/advances-in-applied-mathematics" },
-      { icon:"📘", name:"Applicable Anal. & DM", desc:"离散数学与分析交叉", url:"https://pefmath.etf.bg.ac.rs/" },
-      { icon:"📄", name:"MATCH", desc:"化学图论·数学化学", url:"https://match.pmf.kg.ac.rs/" },
-      { icon:"🔐", name:"Designs, Codes & Crypt.", desc:"设计·编码·密码学", url:"https://link.springer.com/journal/10623" },
-      { icon:"📊", name:"Order", desc:"偏序·格·序结构", url:"https://link.springer.com/journal/11083" },
-      { icon:"🔢", name:"J. Integer Sequences", desc:"整数序列·枚举（开放）", url:"https://cs.uwaterloo.ca/journals/JIS/" },
-    ]},
-  ]},
+  { icon:"📊", title:"选刊指南", groups:[{icon:"📘", name:"延伸阅读 · 计算机科学、网络与序理论", items:[
+  {"name": "SIAM J. Computing", "desc": "理论计算机·图算法", "url": "https://epubs.siam.org/journal/smjcat", "icon": "📘"},
+  {"name": "J. of the ACM", "desc": "计算机科学理论", "url": "https://jacm.acm.org/", "icon": "📘"},
+  {"name": "ACM Trans. Algorithms", "desc": "算法设计与分析", "url": "https://dl.acm.org/journal/talg", "icon": "📘"},
+  {"name": "Algorithmica", "desc": "算法理论·应用", "url": "https://link.springer.com/journal/453", "icon": "📘"},
+  {"name": "Theoret. Comput. Sci.", "desc": "理论计算机综合", "url": "https://www.sciencedirect.com/journal/theoretical-computer-science", "icon": "📘"},
+  {"name": "Networks", "desc": "网络优化·网络流", "url": "https://onlinelibrary.wiley.com/journal/10970037", "icon": "📘"},
+  {"name": "Network Science", "desc": "真实/复杂网络研究", "url": "https://www.cambridge.org/core/journals/network-science", "icon": "📘"},
+  {"name": "J. Complex Networks", "desc": "复杂网络建模与分析", "url": "https://academic.oup.com/comnet", "icon": "📘"},
+  {"name": "Order", "desc": "偏序·格·序结构", "url": "https://link.springer.com/journal/11083", "icon": "📘"}
+]}]},
 
   { icon:"🕸️", title:"图论·组合", groups:[
     { icon:"🗄️", name:"图论 · 组合数据库", items:[
@@ -436,7 +590,44 @@ tabs.forEach((tab, i) => {
 
   const panel = document.createElement('div');
   panel.className = 'panel';
-  if (tab.note) panel.insertAdjacentHTML('beforeend', tab.note);
+  if (i === 1) panel.innerHTML = `<section id="guide" aria-labelledby="guideTitle">
+  <div class="ghead">
+    <div><div class="edition">JOURNAL GUIDE　 /　2026.12　 ·　90 刊</div>
+    <h2 id="guideTitle">谱图论与图论选刊指南</h2></div>
+    <details><summary>数据来源与口径</summary>
+      <p>据《谱图论 / 图论期刊投稿参考》2026 年 12 月版整理，原表核查日为 12 月 22 日。分层与顺序反映原表对领域声誉、选题契合度的判断。指标、费用、收稿动态均为历史记录，未逐刊复核。请点击刊名核对最新信息。</p>
+      <p>JIF 为 2025 年影响因子，JCR 为 2026 年版分区。CAS 为 2025 年大类 / 相关小类分区，多学科取较高分区。横线表示原表缺数据。综* 表示原表所列谱图例文覆盖 2022 至 2026 每年。</p>
+      <p>F 首次决定（含编辑直拒），R 外审后决定，A 录用。均自投稿日算起，默认单位为天，不能相加。首决排序仅比较有具体天数的记录。不同刊的统计口径可能不同。APC 为开放获取文章处理费。</p>
+      <p>S 领域旗舰与突破稿 · A 优先考虑的强刊 · A− 高要求或特定方向 · B 方向契合的专业刊与综合刊 · C 专业备选 · D 专题、短文或另有条件。第 21 刊的 3/104 仅为原表对 2025、2026 两卷的谱图论文计数。</p>
+    </details>
+  </div>
+  <div class="controls">
+    <div id="routes" aria-label="研究方向"></div>
+    <div class="fields">
+      <input id="jq" type="search" placeholder="刊名、简称或选题，如 LAA、树谱" aria-label="筛选期刊">
+      <button id="expand" aria-expanded="false">筛选</button><select id="tier" aria-label="参考层级"><option value="">全部层级</option></select>
+      <select id="quart" aria-label="JCR 分区"><option value="">JCR 分区</option></select>
+      <select id="cas" aria-label="中科院大类"><option value="">CAS 大类</option></select>
+      <select id="notice" aria-label="原表收稿提醒"><option value="">全部提醒</option><option value="hide">排除原表停收</option><option value="only">原表停收 5 刊</option></select>
+      <select id="order" aria-label="排序"><option value="">原表顺序</option><option value="jif">影响因子从高到低</option><option value="days">首次决定从快到慢</option><option value="name">刊名 A–Z</option></select>
+      <button id="clear">重置</button>
+    </div>
+  </div>
+  <div class="summary"><strong id="total" role="status"></strong><span>分层为选刊参考，收稿与费用以官网为准。</span>
+    <button id="only" aria-pressed="false">对比已选</button><button id="unpick" hidden>清除勾选</button><button id="export">导出 CSV</button>
+  </div>
+  <div class="sheet">
+    <table aria-label="期刊对比">
+      <thead><tr><th>对比</th><th>序 / 层</th><th>期刊名称 ↗</th><th>方向</th><th>JIF ’25 / JCR ’26</th><th>CAS ’25</th><th>审稿时间 · 天<small>F 首决 / R 外审后 / A 录用</small></th><th>选题与投稿提醒</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" hidden>没有匹配的期刊，请更换关键词或重置筛选。</p>
+  </div>
+  <p class="source">原表核查于 2026-12-22 · F 含编辑直拒，F、R、A 均从投稿日算起。红色标注为原表停收记录，未标注的期刊也需核实当前状态。</p>
+  <button id="back" hidden>↑ 返回筛选</button></section>
+
+`;
+  if (i === 0) panel.innerHTML = '<a class="feature" href="#journals"><span><b>谱图论与图论选刊指南</b>　90 刊 · 按研究方向、分区和审稿时间筛选</span><strong>查看期刊 →</strong></a>';
   tab.groups.forEach(g => {
     const gt = document.createElement('div');
     gt.className = 'group-title';
@@ -452,21 +643,115 @@ tabs.forEach((tab, i) => {
   panelsEl.appendChild(panel);
 });
 
+const $ = id => document.getElementById(id);
+const topics = {G:'图论与组合',M:'矩阵与张量',A:'代数与枚举',P:'概率与随机',C:'算法与优化',综:'综合与应用数学',化:'化学图论'};
+const shortNames = {1:'JCTB',4:'JGT',6:'SIDMA',7:'EJC',8:'LAA',10:'RSA',11:'CPC',13:'E-JC EJC',14:'JCTA',17:'SIMAX',20:'DM',23:'LMA',24:'DAM',25:'ELA',27:'AADM',28:'GC',29:'AMC',38:'AMC',40:'JMAA',42:'DMGT',43:'JOCO',44:'AJC',45:'DMTCS',46:'COCO',48:'JGAA',53:'CDM',63:'JCAM',71:'EJGTA',74:'DML',78:'JIS'};
+const journals = journalRows.map(([id,name,route,metric,cas,time,desc,url,alt])=>{
+  const tier=id<4?'S':id<14?'A':id<20?'A−':id<42?'B':id<70?'C':'D';
+  const [jif,q]=metric.replace('E','').split('Q');
+  const days = /^\d/.test(time) ? parseInt(time,10) : null;
+  const duration = time==='-'?'—':time.split('/').map((v,i)=>'FRA'[i]+v.replace('m','（中位）')).join(' / ');
+  const alias=[alt,shortNames[id],...[...route].map(k=>topics[k])].join(' ');
+  return {id,name,alias,desc,url,icon:'📘',tier,days,route,duration,jif,q,
+    impact:q?jif+' · Q'+q+(metric.endsWith('E')?' · ESCI':''):'—',
+    cas:cas.replace('T',' TOP').replace('-','—'),pause:desc.includes('暂停')};
+});
+const picks=new Set();
+let topic='',compare=false,visible=[];
+const routeText = j=>j.route.replace(/^(.)(.)/,'$1 · $2');
+const optionList = (id,values)=>values.forEach(v=>$(id).add(new Option(v,v)));
+optionList('tier',['S','A','A−','B','C','D']);
+optionList('quart',['Q1','Q2','Q3','Q4','ESCI']);
+optionList('cas',['1区','2区','3区','4区']);
+for(const [code,label] of [['','全部方向'],...Object.entries(topics)]){
+  const b=document.createElement('button');
+  b.textContent=label;
+  b.dataset.code=code;
+  b.onclick=()=>{topic=code;compare=false;draw()};
+  $('routes').append(b);
+}
+const escaped = v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+function draw(){
+  const words=$('jq').value.toLowerCase().trim().split(/\s+/);
+  const tier=$('tier').value, q=$('quart').value, cas=$('cas').value, notice=$('notice').value;
+  visible=journals.filter(j=>compare?picks.has(j.id):
+    (!tier||tier===j.tier)&&j.route.includes(topic)&&(!q||j.impact.includes(q))&&
+    (!cas||j.cas.startsWith(cas[0]))&&(!notice||j.pause===(notice==='only'))&&
+    words.every(w=>[j.name,j.alias,j.desc].join(' ').toLowerCase().includes(w)));
+  const sort={jif:(a,b)=>(parseFloat(b.jif)||0)-(parseFloat(a.jif)||0),
+    days:(a,b)=>(a.days??Infinity)-(b.days??Infinity),name:(a,b)=>a.name.localeCompare(b.name)};
+  if(sort[$('order').value])visible.sort(sort[$('order').value]);
+  for(const b of $('routes').children)b.setAttribute('aria-pressed',String(!compare && topic===b.dataset.code));
+  $('total').textContent=visible.length+' / 90 刊';
+  $('empty').hidden=!!visible.length;
+  $('export').disabled=!visible.length;
+  $('rows').innerHTML=visible.map(j=>`<tr class="${picks.has(j.id)?'picked':''}">
+    <td><input type="checkbox" aria-label="对比 ${escaped(j.name)}" value="${j.id}" ${picks.has(j.id)?'checked':''}></td>
+    <td>${j.id} <b data-tier="${j.tier}">${j.tier}</b></td>
+    <td><a href="${escaped(j.url)}" target="_blank" rel="noopener noreferrer">${escaped(j.name)}</a></td>
+    <td data-key="研究方向" title="${escaped([...j.route].map(c=>topics[c]).filter(Boolean).join('、'))}">${routeText(j)}</td>
+    <td data-key="JIF / JCR">${j.impact}</td><td data-key="CAS">${j.cas}</td>
+    <td data-key="审稿时间">${j.duration}</td>
+    <td class="${j.pause?'warning':''}">${j.pause?'原表停收 · ':''}${escaped(j.desc)}</td></tr>`).join('');
+  updatePicks();
+}
+function updatePicks(){
+  $('only').textContent=compare?'返回筛选':'对比已选 ('+picks.size+')';
+  $('only').disabled=!picks.size;
+  $('only').setAttribute('aria-pressed',String(compare));
+  $('unpick').hidden=!picks.size;
+}
+$('rows').onchange=e=>{
+  const id=Number(e.target.value);
+  if(e.target.checked)picks.add(id);else picks.delete(id);
+  e.target.closest('tr').classList.toggle('picked',e.target.checked);
+  if(compare){compare=!!picks.size;draw()}else updatePicks();
+};
+$('only').onclick=()=>{compare=!compare;draw()};
+$('unpick').onclick=()=>{picks.clear();compare=false;draw()};
+$('clear').onclick=()=>{
+  for(const el of document.querySelectorAll('.fields input,.fields select'))el.value='';
+  topic='';compare=false;draw();
+};
+for(const id of ['jq','tier','quart','cas','notice','order'])$(id).oninput=()=>{if(id!=='order')compare=false;draw()};
+$('export').onclick=()=>{
+  const lines=[['原表序号','参考层','刊名','方向','JIF 2025 / JCR 2026','CAS 2025','F首决 R外审后 A录用（天）','原表提醒（2026-12-22）','期刊链接'],
+    ...visible.map(j=>[j.id,j.tier,j.name,routeText(j),j.impact,j.cas,j.duration,j.desc,j.url])];
+  const csv=lines.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+  a.download='图论选刊-202612-'+visible.length+'刊.csv';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+draw();
+$('expand').onclick=()=>{
+ const open=document.querySelector('.controls').classList.toggle('open');
+ $('expand').setAttribute('aria-expanded',String(open));
+ $('expand').textContent=open?'收起':'筛选';
+};
+$('back').onclick=()=>$('guide').scrollIntoView();
+window.addEventListener('scroll',()=>{
+ $('back').hidden=$('guide').getBoundingClientRect().top>-450;
+},{passive:true});
+
 const filter = document.getElementById('filter');
 const results = document.getElementById('results');
-const entries = tabs.flatMap(t => t.groups.flatMap(g => g.items));
+const entries = tabs.flatMap(t => t.groups.flatMap(g => g.items)).concat(journals);
 function filterLinks(){
   const query = filter.value.trim().toLowerCase();
   panelsEl.hidden = Boolean(query);
   results.hidden = !query;
   tabsEl.querySelectorAll('button').forEach(t => { t.classList.toggle('active', !query && t.getAttribute('aria-pressed') === 'true'); });
   results.replaceChildren();
-  const hits = entries.filter(it => [it.name, it.desc, it.url].join(' ').toLowerCase().includes(query));
+  const hits = entries.filter(it => [it.name, it.desc, it.url, it.alias].join(' ').toLowerCase().includes(query));
   document.getElementById('matches').textContent = query ? (hits.length ? hits.length + ' 个匹配' : '未找到链接') : entries.length + ' 个链接';
   if (query) hits.forEach(it => results.appendChild(makeTile(it)));
 }
 filter.addEventListener('input', filterLinks);
 function showTab(i){
+  document.body.classList.toggle('reading', i === 1);
+  if (i !== 1 && location.hash === '#journals') history.replaceState(null,'',location.pathname + location.search);
+  if (i === 1 && location.hash !== '#journals') history.replaceState(null,'','#journals');
   filter.value = '';
   filterLinks();
   document.querySelectorAll('.tab').forEach((t, j) => { t.classList.toggle('active', j === i); t.setAttribute('aria-pressed', String(j === i)); });
@@ -475,7 +760,9 @@ function showTab(i){
 }
 let savedSection;
 try { savedSection = localStorage.getItem('acad-section'); } catch {}
-showTab(Math.max(0, tabs.findIndex(t => t.title === savedSection)));
+if (savedSection === '期刊官网') savedSection = '选刊指南';
+showTab(location.hash === '#journals' ? 1 : Math.max(0, tabs.findIndex(t => t.title === savedSection)));
+window.addEventListener('hashchange',()=>showTab(location.hash === '#journals' ? 1 : 0));
 
 /* ---------- 搜索 ---------- */
 const engines = {
