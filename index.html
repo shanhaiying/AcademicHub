@@ -255,6 +255,91 @@
  #tracker .trackActions :is(a,button){font-size:13px;padding:7px}
  .trackInfo{padding:12px}
 }
+#figures,.numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#figures{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(290px,1.8fr);margin:12px 0}
+.figure,.groups{padding:11px 14px;background:var(--card);border:1px solid var(--border);border-radius:10px;font-variant-numeric:tabular-nums}
+.figure strong{display:block;font-size:21px;line-height:1.45;color:var(--accent)}
+.figure small,.groups small,.key,.statsHelp,#sampleNote{font-size:12px;color:var(--sub);line-height:1.6}
+.stack,.key,.statsHelp,.statsHelp label{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.stack{gap:0;margin:10px 0;border-radius:6px;overflow:hidden}
+.stack i{height:10px}.key i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px}
+.q0{background:#087568}.q1{background:#4b93ab}.q2{background:#c09444}.q3{background:#8069a2}.q4{background:#a4adb3}
+.statsHelp{justify-content:space-between;margin:12px 0}.statsHelp label{font-size:14px;color:var(--accent);font-weight:600;cursor:pointer}
+#sampleMode{width:17px;height:17px;accent-color:#126553}
+#sampleNote{margin:8px 0;padding:9px;background:var(--accent-soft);border-radius:6px}
+.sheet:not(.samples) .extra,.sheet.samples :is(td,th):nth-child(n+4):nth-child(-n+8){display:none}
+.sheet.samples td.extra{font-variant-numeric:tabular-nums;color:var(--text);font-weight:600}
+.sheet.samples :is(th,td):nth-child(3){width:38%}
+#guide button.profileBtn,button.profileBtn,#tracker button.profileBtn{font:inherit;font-size:12px;border:1px solid var(--accent-border);border-radius:6px;background:var(--card);color:var(--accent);min-height:0;padding:3px 7px;line-height:1.5;cursor:pointer;white-space:nowrap;vertical-align:middle;margin-left:6px}
+#guide button.profileBtn:hover,button.profileBtn:hover{background:var(--accent-soft)}
+.journalTools{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}
+.tile .journalTools{flex-direction:column;justify-content:center}
+.tile .journalTools>*{margin:0}
+#dossier{margin:auto;width:min(620px,95vw);max-height:91dvh;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:16px;line-height:1.6;font-size:14px}
+#dossier[open]{display:flex;flex-direction:column}
+#dossier::backdrop{background:rgba(8,30,40,.55)}
+.profileTop,#profileActions{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;gap:10px}
+.profileTop{background:#153f50;color:white}.profileTop h2{line-height:1.25;font-size:21px;margin-top:4px}.profileTop small{letter-spacing:1.6px;color:#afe7dc}
+#dismissProfile{border:none;font-size:25px;background:transparent;color:white;cursor:pointer;padding:4px}
+#profileBody{overflow:auto;overscroll-behavior:contain;padding:16px 20px}
+#profileBody h3{font-size:15px;color:var(--accent);margin:14px 0 4px}
+#profileBody .bio h3{margin-top:0}
+#profileBody p{margin:5px 0 9px}
+#profileBody .minor{color:var(--sub);font-size:12px}
+#profileBody .paused{color:var(--alert)}
+.topicLine{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.topicLine span{font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:5px;padding:3px 7px}
+.numbers.four{grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0 12px}
+.numbers .figure{background:var(--bg);padding:8px 10px}
+.numbers strong{font-size:16px}
+.meter{display:grid;align-items:center;gap:10px;grid-template-columns:32px 1fr 64px;font-size:13px}
+.meter div{background:var(--bg);border-radius:4px;overflow:hidden}
+.meter i{display:block;height:9px;background:#13796d}.meter+.meter i{background:#528eac}
+#profileActions{border-top:1px solid var(--border);justify-content:flex-end;flex-wrap:wrap}
+#profileActions>*{font:inherit;font-weight:600;text-decoration:none;border:1px solid var(--accent-border);border-radius:7px;color:var(--accent);background:var(--card);padding:7px 12px;cursor:pointer}
+#profileActions a{margin-right:auto}
+#profileActions #pickProfile{background:#106454;color:white}
+@media(max-width:1050px){
+ #figures{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .groups{grid-column:1/-1}
+ .sheet.samples :is(th,td):nth-child(3){width:auto}
+ .sheet.samples tr{grid-template-rows:auto auto auto auto}
+ .journalTools{display:flex;margin-top:5px}.sheet .trackMini{margin-left:0}
+}
+@media(max-width:620px){
+ #figures{grid-template-columns:1fr 1fr;gap:5px}
+ #figures .figure:nth-child(3){grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+ .figure,.groups{padding:7px 9px}.figure strong{font-size:17px}
+ #profileBody,.profileTop,#profileActions{padding:11px 12px}
+ #profileActions{gap:5px}#profileActions>*{padding:7px 6px;font-size:12px}
+ .numbers.four{grid-template-columns:1fr 1fr}
+ .numbers{gap:4px}.numbers .figure{padding:5px}.numbers strong{font-size:14px}
+ .profileTop h2{font-size:17px}
+}
+
+#zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#guide .fields select{font-size:13px;padding:7px}
+#guide #jq{min-width:min(245px,100%)}
+#guide .fields{row-gap:7px}
+#guide .wos{display:block;color:var(--accent);font-size:12px}
+.provenance{background:var(--accent-soft);border-radius:9px;margin:12px 0;padding:10px 12px;font-size:13px}
+.provenance a,.ghead a{color:var(--accent)}
+.provenance button{background:var(--card);color:var(--accent);border:1px solid var(--accent-border);padding:5px 8px;border-radius:6px;cursor:pointer}
+@media(max-width:1050px){#zones{grid-template-columns:1fr}#zones .groups{grid-column:auto}}
+@media(max-width:760px){
+ #guide #jq{min-width:0}
+ #figures .groups,#zones .groups{padding:6px 9px}
+ #zones{gap:4px}
+ .groups .stack{margin:4px 0}
+ .groups .stack i{height:6px}
+}
+#summaryCharts summary{cursor:pointer;color:var(--accent);font-size:14px;font-weight:600;margin:12px 0 6px}
+#summaryCharts[open] summary{font-size:13px}
+#figures{margin:6px 0}.figure,.groups{padding:7px 10px}
+#guide .statsHelp span{font-size:12px}
+#tracker .trackRow .profileBtn{margin-left:4px;padding:3px 6px;font-size:12px}
+@media(max-width:760px){#guide .statsHelp span{display:none}.statsHelp{margin:8px 0}.tile .journalTools{gap:3px}.sheet .journalTools{margin-top:3px}}
+.earlySample{padding-bottom:8px;border-bottom:1px solid var(--border);margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -316,6 +401,11 @@
       <span id="matches" role="status"></span>
     </div>
   </div>
+
+  <dialog id="dossier" aria-labelledby="profileName">
+ <div class="profileTop"><div><small>ACADEMIC HUB　 /　期刊档案</small><h2 id="profileName"></h2></div><button id="dismissProfile" aria-label="关闭期刊档案">×</button></div>
+ <div id="profileBody"></div><div id="profileActions"></div>
+</dialog>
 
   <main id="panels"></main>
   <div class="grid" id="results" hidden></div>
@@ -646,6 +736,7 @@ tabs.forEach((tab, i) => {
     <div><div class="edition">JOURNAL GUIDE　 /　2026.12　 ·　90 刊</div>
     <h2 id="guideTitle">谱图论与图论选刊指南</h2></div>
     <details><summary>数据来源与口径</summary>
+      <p>SCIE 按<a href="https://lib.xzhmu.edu.cn/info/1052/1524.htm" target="_blank" rel="noopener noreferrer">徐州医科大学图书馆 2026 年 12 月目录</a>匹配。ESCI 为原表标注，待核实不代表未收录。请在 <a href="https://mjl.clarivate.com/home" target="_blank" rel="noopener noreferrer">Clarivate 主期刊列表</a>复核当前收录与覆盖年份。分区和收录分别统计。下方中位数逐刊计算，忽略缺项。</p>
       <p>据《谱图论 / 图论期刊投稿参考》2026 年 12 月版整理，原表核查日为 12 月 22 日。分层与顺序反映原表对领域声誉、选题契合度的判断。指标、费用、收稿动态均为历史记录，未逐刊复核。请点击刊名核对最新信息。</p>
       <p>JIF 为 2025 年影响因子，JCR 为 2026 年版分区。CAS 为 2025 年大类 / 相关小类分区，多学科取较高分区。横线表示原表缺数据。综* 表示原表所列谱图例文覆盖 2022 至 2026 每年。</p>
       <p>F 首次决定（含编辑直拒），R 外审后决定，A 录用。均自投稿日算起，默认单位为天，不能相加。首决排序仅比较有具体天数的记录。不同刊的统计口径可能不同。APC 为开放获取文章处理费。</p>
@@ -658,18 +749,23 @@ tabs.forEach((tab, i) => {
       <input id="jq" type="search" placeholder="刊名、简称或选题，如 LAA、树谱" aria-label="筛选期刊">
       <button id="expand" aria-expanded="false">筛选</button><select id="tier" aria-label="参考层级"><option value="">全部层级</option></select>
       <select id="quart" aria-label="JCR 分区"><option value="">JCR 分区</option></select>
-      <select id="cas" aria-label="中科院大类"><option value="">CAS 大类</option></select>
+      <select id="indexKind" aria-label="WoS 收录"><option value="">WoS 收录</option><option>SCIE</option><option>ESCI（原表）</option><option>待核实</option></select>
+      <select id="cas" aria-label="中科院大类"><option value="">中科院大类</option></select>
+      <select id="minorZone" aria-label="中科院小类"><option value="">中科院小类</option></select>
       <select id="notice" aria-label="原表收稿提醒"><option value="">全部提醒</option><option value="hide">排除原表停收</option><option value="only">原表停收 5 刊</option></select>
-      <select id="order" aria-label="排序"><option value="">原表顺序</option><option value="jif">影响因子从高到低</option><option value="days">首次决定从快到慢</option><option value="name">刊名 A–Z</option></select>
+      <select id="order" aria-label="排序"><option value="">原表顺序</option><option value="jif">影响因子从高到低</option><option value="days">首次决定从快到慢</option><option value="avg">补充平均月数 ↑</option><option value="med">补充中位月数 ↑</option><option value="name">刊名 A–Z</option></select>
       <button id="clear">重置</button>
     </div>
   </div>
+  <details id="summaryCharts"><summary>分区与收录统计 · 随筛选更新</summary><div id="figures"></div><div id="zones"></div></details>
+  <div class="statsHelp"><label><input type="checkbox" id="sampleMode"> 对比补充时长（10 刊）</label><span>右键期刊行或点击“统计与简介”查看档案 · Shift + 右键使用浏览器菜单</span></div>
+  <p id="sampleNote" hidden></p>
   <div class="summary"><strong id="total" role="status"></strong><span>分层为选刊参考，收稿与费用以官网为准。</span>
     <button id="only" aria-pressed="false">对比已选</button><button id="unpick" hidden>清除勾选</button><button id="export">导出 CSV</button>
   </div>
   <div class="sheet">
     <table aria-label="期刊对比">
-      <thead><tr><th>对比</th><th>序 / 层</th><th>期刊名称 ↗</th><th>方向</th><th>JIF ’25 / JCR ’26</th><th>CAS ’25</th><th>审稿时间 · 天<small>F 首决 / R 外审后 / A 录用</small></th><th>选题与投稿提醒</th></tr></thead>
+      <thead><tr><th>对比</th><th>序 / 层</th><th>期刊名称 ↗</th><th>方向</th><th>JIF ’25 / JCR ’26<small>WoS 收录</small></th><th>中科院 ’25<small>大类 / 小类</small></th><th>审稿时间 · 天<small>F 首决 / R 外审后 / A 录用</small></th><th>选题与投稿提醒</th><th class="extra">样本量</th><th class="extra">平均天数</th><th class="extra">平均月数</th><th class="extra">中位月数</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
     <p id="empty" hidden>没有匹配的期刊，请更换关键词或重置筛选。</p>
@@ -773,7 +869,7 @@ function trackList(){
  const hits=allJournals.filter(j=>query.every(q=>[j.name,j.alias,j.platform].join(' ').toLowerCase().includes(q)));
  if(!finder.value.trim())hits.sort((a,b)=>(pinned.includes(a.id)?pinned.indexOf(a.id):100)-(pinned.includes(b.id)?pinned.indexOf(b.id):100));
  $('trackCount').textContent=hits.length?hits.length+' 刊 · 置顶后可从页首直接打开':'未找到期刊，请换用英文刊名或简称。';
- content.innerHTML=hits.map(j=>`<div class="trackRow"><div><b>${escaped(j.name)}</b><small>${j.id===7?'欧洲组合 · ':''}${j.platform}${j.portal?'':' · 邮件查稿'}</small></div>
+ content.innerHTML=hits.map(j=>`<div class="trackRow"><div><b>${escaped(j.name)}</b>${profileButton(j.id)}<small>${j.id===7?'欧洲组合 · ':''}${j.platform}${j.portal?'':' · 邮件查稿'}</small></div>
  ${j.portal&&j.platform!=='期刊登录页'?trackButton(j,'作者登录','primary'):''}<button data-guide="${j.id}" class="${j.portal?'':'primary'}">${j.portal?(j.platform==='期刊登录页'?'登录指引':'指引'):'邮件查稿'}</button>${pinButton(j.id)}</div>`).join('');
  content.scrollTop=0;
 }
@@ -822,17 +918,305 @@ document.addEventListener('click',e=>{
  }
 });
 showQuick();
+// Matched titles in the 2026-12 SCIE list. Fields: ISSN, eISSN, WoS categories.
+const scieIndex = {
+  1:["0095-8956", "1096-0902", "Mathematics"],
+  2:["0209-9683", "1439-6912", "Mathematics"],
+  4:["0364-9024", "1097-0118", "Mathematics"],
+  6:["0895-4801", "1095-7146", "Mathematics, Applied | Mathematics"],
+  7:["0195-6698", "1095-9971", "Mathematics"],
+  8:["0024-3795", "1873-1856", "Mathematics, Applied | Mathematics"],
+  9:["", "2050-5094", "Mathematics, Applied | Mathematics"],
+  10:["1042-9832", "1098-2418", "Computer Science, Software Engineering | Mathematics, Applied | Mathematics"],
+  11:["0963-5483", "1469-2163", "Computer Science, Theory & Methods | Mathematics | Statistics & Probability"],
+  13:["", "1077-8926", "Mathematics, Applied | Mathematics"],
+  14:["0097-3165", "1096-0899", "Mathematics"],
+  15:["", "2397-3129", "Mathematics"],
+  16:["0196-8858", "1090-2074", "Mathematics, Applied"],
+  17:["0895-4798", "1095-7162", "Mathematics, Applied"],
+  19:["0179-5376", "1432-0444", "Computer Science, Theory & Methods | Mathematics"],
+  20:["0012-365X", "1872-681X", "Mathematics"],
+  21:["0218-0006", "0219-3094", "Mathematics, Applied"],
+  22:["0925-9899", "1572-9192", "Mathematics"],
+  23:["0308-1087", "1563-5139", "Mathematics"],
+  24:["0166-218X", "1872-6771", "Mathematics, Applied"],
+  25:["1537-9582", "1081-3810", "Mathematics"],
+  26:["1572-5286", "1873-636X", "Operations Research & Management Science | Mathematics, Applied"],
+  27:["1452-8630", "1452-8630", "Mathematics, Applied | Mathematics"],
+  28:["0911-0119", "1435-5914", "Mathematics"],
+  29:["1855-3966", "1855-3974", "Mathematics, Applied | Mathematics"],
+  31:["1063-8539", "1520-6610", "Mathematics"],
+  32:["0925-1022", "1573-7586", "Computer Science, Theory & Methods | Mathematics, Applied"],
+  33:["1439-8516", "1439-7617", "Mathematics, Applied | Mathematics"],
+  35:["1071-5797", "1090-2465", "Mathematics, Applied | Mathematics"],
+  36:["2238-3603", "1807-0302", "Mathematics, Applied"],
+  37:["0126-6705", "2180-4206", "Mathematics"],
+  38:["0096-3003", "1873-5649", "Mathematics, Applied"],
+  39:["2731-8648", "2731-8656", "Mathematics"],
+  40:["0022-247X", "1096-0813", "Mathematics, Applied | Mathematics"],
+  41:["1005-3867", "0219-1733", "Mathematics, Applied | Mathematics"],
+  42:["1234-3099", "2083-5892", "Mathematics"],
+  43:["1382-6905", "1573-2886", "Computer Science, Interdisciplinary Applications | Mathematics, Applied"],
+  45:["1462-7264", "1365-8050", "Computer Science, Software Engineering | Mathematics, Applied | Mathematics"],
+  47:["1846-3886", "1846-3886", "Mathematics"],
+  49:["1598-5865", "1865-2085", "Mathematics, Applied | Mathematics"],
+  50:["0001-9054", "1420-8903", "Mathematics, Applied | Mathematics"],
+  52:["0399-0559", "2804-7303", "Operations Research & Management Science"],
+  53:["1715-0868", "1715-0868", "Mathematics"],
+  55:["1027-5487", "2224-6851", "Mathematics"],
+  56:["0019-5588", "0975-7465", "Mathematics"],
+  57:["1422-6383", "1420-9012", "Mathematics, Applied | Mathematics"],
+  58:["0011-4642", "1572-9141", "Mathematics"],
+  59:["0354-5180", "0354-5180", "Mathematics, Applied | Mathematics"],
+  60:["1660-5446", "1660-5454", "Mathematics, Applied | Mathematics"],
+  61:["0001-4346", "1573-8876", "Mathematics"],
+  62:["0035-5038", "1827-3491", "Mathematics, Applied | Mathematics"],
+  63:["0377-0427", "1879-1778", "Mathematics, Applied"],
+  64:["0219-4988", "1793-6829", "Mathematics, Applied | Mathematics"],
+  65:["0035-7596", "1945-3795", "Mathematics"],
+  66:["1015-8634", "1015-8634", "Mathematics"],
+  73:["0972-8600", "2543-3474", "Mathematics, Applied | Mathematics"],
+  75:["0340-6253", "3009-4399", "Chemistry, Multidisciplinary | Computer Science, Interdisciplinary Applications | Mathematics, Interdisciplinary Applications"],
+  81:["0041-6932", "1669-9637", "Mathematics, Applied | Mathematics"],
+  89:["", "2473-6988", "Mathematics, Applied | Mathematics"],
+  90:["", "2227-7390", "Mathematics"],
+  91:["0097-5397", "1095-7111", "Computer Science, Theory & Methods | Mathematics, Applied"],
+  92:["0004-5411", "1557-735X", "Computer Science, Hardware & Architecture | Computer Science, Information Systems | Computer Science, Software Engineering | Computer Science, Theory & Methods"],
+  93:["1549-6325", "1549-6333", "Computer Science, Theory & Methods | Mathematics, Applied"],
+  94:["0178-4617", "1432-0541", "Computer Science, Software Engineering | Mathematics, Applied"],
+  95:["0304-3975", "1879-2294", "Computer Science, Theory & Methods"],
+  96:["0028-3045", "1097-0037", "Computer Science, Hardware & Architecture | Operations Research & Management Science"],
+  98:["2051-1310", "2051-1329", "Mathematics, Interdisciplinary Applications"],
+  99:["0167-8094", "1572-9273", "Mathematics"]
+};
+const indexLabel=j=>scieIndex[j.id]?'SCIE':j.impact?.includes('ESCI')?'ESCI（原表）':'待核实';
+const zone=(j,i)=>j.cas?.match(/^(\d)\/(\d)/)?.[1+i]||'';
+const zoneText=(j,i)=>zone(j,i)?zone(j,i)+'区'+(!i&&j.cas.includes('TOP')?' TOP':''):'—';
+function zoneChart(label,keys,counts){
+ return `<div class="groups"><small>${label}</small><div class="stack">${counts.map((n,i)=>`<i class="q${i}" style="flex:${n}"></i>`).join('')}</div><div class="key">${counts.map((n,i)=>`<span><i class="q${i}"></i>${keys[i]} ${n}</span>`).join('')}</div></div>`;
+}
+function zones(){
+ const charts=[j=>j.q||'',j=>zone(j,0),j=>zone(j,1)].map((fn,i)=>{
+  const counts=['1','2','3','4',''].map(k=>visible.filter(j=>fn(j)===k).length);
+  return zoneChart(['JCR 2026','中科院大类 2025','中科院小类 2025'][i],i?['1区','2区','3区','4区','缺项']:['Q1','Q2','Q3','Q4','缺项'],counts);
+ });
+ $('zones').innerHTML=charts.join('');
+ $('zones').hidden=!visible.length;
+}
+const observations = {
+  1:[null,433,14.2,null], 2:[27,470.4,15.5,9.9], 3:[12,481.4,15.8,14.0],
+  4:[32,639.0,21.0,17.5], 5:[29,439.2,14.4,10.9], 6:[93,364.2,12.0,10.1],
+  7:[20,342.3,11.2,9.4], 8:[21,225.3,7.4,8.1], 9:[40,316.5,10.4,10.1], 10:[33,468.9,15.4,13.7]
+};
+const intro = [
+"图论与组合结构研究。谱方法若解决了重要的结构或极值问题，可优先考察本刊。",
+"组合数学综合刊。可从结果能否推广到多个组合问题、证明是否提供通用方法来判断契合度。",
+"组合数学研究，涵盖图与超图。可重点说明定理相对既有界的改进幅度与适用范围。",
+"图论专业刊。谱极值、禁子图和图结构之间的联系是选题切入点。",
+"组合理论研究。可以禁偶圈或其他禁子图为背景，突出谱条件导出的组合结论。",
+"离散数学与组合矩阵研究。可同时说明图结构、矩阵性质与所用离散方法。",
+"组合数学及其与其他数学分支的联系。可从图子式、极值问题或组合设计切入。",
+"线性代数及其应用。图谱稿件可突出矩阵或张量方面的发现，例如树谱、特征值界与等号结构。",
+"纯数学综合刊。组合方向的论文可解释问题对相邻领域的意义。",
+"随机结构与算法。随机图谱、谱隙和概率方法可结合起来讨论。",
+"概率组合与计算。适合考察随机正则图、典型图结构及其谱性质。",
+"代数组合。图论结果可突出群作用、表示或关联方案在证明中的作用。",
+"组合数学电子期刊。图与超图谱论文可突出计数、构造或结构方面的贡献。",
+"组合理论研究，涉及枚举、设计和代数组合。可关注禁子式、独立数与组合结构。",
+"离散分析。适合从拟随机性、加性组合或分析工具理解图论问题。",
+"应用数学与组合方法。可围绕图同构、谱刻画及极值问题说明方法的应用。",
+"矩阵分析及其应用。逆谱或图矩阵问题可重点说明一般矩阵理论上的推进。",
+"图结构研究。可强调分解、构造或禁子图定理与谱条件的关系。",
+"离散与计算几何。向量着色、几何图及图实现问题可从几何约束切入。",
+"离散数学综合刊。谱论论文可突出图结构、组合构造或离散性质。",
+"组合数学研究。可关注代数、几何和枚举方法与树谱的交叉。",
+"代数组合研究。可考察图提升、关联方案与图谱刻画。",
+"线性与多线性代数。图矩阵和超图张量稿件可突出线性代数方法。",
+"应用离散数学。可从图优化、权重约束或超图建模解释谱界的意义。",
+"线性代数专业刊。图与超图相关工作可突出矩阵不变量、特征值与分解方法。",
+"离散优化。可将谱界与可行解、最优性条件或独立数估计联系起来。",
+"分析与离散数学的交叉研究。可比较树谱、非正则图结果对既有理论的推进。",
+"图论与组合。可考察谱条件对连通性、匹配或哈密顿性的影响。",
+"离散结构与对称性。可关注自同构、符号图和增益图的谱性质。",
+"组合数学研究。图覆盖及谱界稿件可以组合构造与计数为重点。",
+"组合设计。可关注设计、图分解与强正则图之间的对应。",
+"组合设计、编码与有限几何。可关注图结构的代数构造。",
+"综合数学。可围绕匹配、因子与超图的谱条件组织论文。",
+"组合数学研究。代数组合、生成树与枚举问题是可参考的主题。",
+"有限域及应用。有限域构图稿件可重点解释域结构如何决定图性质。",
+"计算与应用数学。可从平面图、符号图或超图的可计算性质切入。",
+"综合数学。可考察谱极值、匹配与图连通性之间的关系。",
+"应用数学与计算。可突出禁图与图因子问题中的计算方法和谱半径估计。",
+"数学综合研究。可考察超树和禁子图的谱极值问题。",
+"数学分析及应用。可从分析不等式和离散算子研究图拉普拉斯谱。",
+"代数学研究。可关注树与超图的同谱构造及其代数机制。",
+"图论专业刊。可关注距离谱、树结构与超图谱。",
+"组合优化。适合把图或超图谱极值表述为明确的优化问题。",
+"组合数学研究。可以图的结构、构造或枚举作为论文主线。",
+"离散数学与理论计算机科学。可考察树的谱性质与匹配、算法的联系。",
+"组合数学与优化。可从图参数约束下的谱半径界切入。",
+"算子与矩阵。可从矩阵分析视角研究拉普拉斯谱及超图谱。",
+"图算法与应用。可突出算法设计、图绘制或复杂性结论。",
+"应用数学与计算。可关注距离谱、加权树与主特征值的计算。",
+"数学方程与相关问题。可考察非正则图和生成子图的谱条件。",
+"离散与应用数学。可考察符号图、超图的构造及其谱性质。",
+"运筹学。可将匹配、韧度与图因子问题联系到优化模型。",
+"离散数学研究。可考察等能图、图覆盖和组合构造。",
+"图的理论与应用。可关注混合图谱、零迫数及矩阵秩。",
+"综合数学。可考察树谱与超图谱中的一般性问题。",
+"纯数学与应用数学。可考察阈值图、特征值重数和超图谱。",
+"综合数学。可从外平面图和环图的特征值问题切入。",
+"数学综合研究。可关注距离谱、重数和拉普拉斯谱比。",
+"数学研究。图论选题可关注谱极值与因子存在性。",
+"综合数学。可从边值问题、图能量和特征值之间的联系切入。",
+"数学研究。可关注带圈图、树结构与谱极值。",
+"数学研究。可考察图运算对距离谱和图能量的影响。",
+"计算与应用数学。可突出逆谱算法、数值分析或大图谱的渐近规律。",
+"代数学及其应用。可从群与环定义的图中提炼代数结论。",
+"综合数学。可考察树谱与相关结构定理。",
+"综合数学。可关注奇因子、匹配及整谱图。",
+"数学研究。可考察同谱构造与树的谱性质。",
+"代数与离散数学。可关注同谱图、无限图和邻接算子。",
+"综合数学。可考察主特征值与谱图论问题。",
+"离散数学与算法。可关注加权超图、图类谱界及其计算。",
+"图论及其应用。可从图构造和谱不变量之间的联系切入。",
+"特殊矩阵研究。可围绕图矩阵结构、谱分布与特征值不等式组织论证。",
+"图论与组合数学。可考察特定图类中极值图的结构。",
+"离散数学短文。可集中呈现一个谱界或简洁的组合证明。",
+"数学化学。图能量和分子图论文可明确解释化学背景与建模意义。",
+"枚举组合及应用。可考察图染色计数与生成树枚举。",
+"分析组合。可从生成函数或渐近分析切入计数问题。",
+"整数序列研究。可阐明图计数序列的递推、生成函数或算术性质。",
+"综合数学。可关注图乘积、符号图与距离正则图。",
+"综合数学。可考察加权图与超图谱半径、图能量。",
+"综合数学。可关注距离谱与同谱刻画。",
+"综合数学。可考察树谱和超图谱相关问题。",
+"数学研究。可考察图能量、谱极值及等号结构。",
+"数学短文。可集中讨论图谱界及其简短证明。",
+"计算机科学。可突出禁图谱极值或距离拉普拉斯谱的算法背景。",
+"代数、组合与离散结构。可关注群图、环图和图能量。",
+"组合数学。可研究符号图与增益图的矩阵表示。",
+"组合数学及应用。可将图的结构与构造作为主线。",
+"综合数学。可关注树的谱性质、匹配和极值结构。",
+"数学综合刊。可考察极值图论、谱方法及其应用。",
+"理论计算机科学与算法。可从图算法效率、正确性和复杂度切入。",
+"计算机科学综合研究。可突出组合结构对计算理论问题的意义。",
+"算法设计与分析。可突出图算法的复杂性、近似比或性能保证。",
+"算法研究。可关注图问题的算法、数据结构和复杂性。",
+"理论计算机科学。可考察图结构、离散模型与计算复杂性。",
+"网络优化。可关注网络流、路径、连通性与优化模型。",
+"网络科学。可考察网络结构、动态过程与实际数据之间的联系。",
+"复杂网络。可从网络建模、谱指标与结构分析切入。",
+"序理论。可从偏序集、格和相关离散结构切入。"
+];
+$('summaryCharts').open=window.matchMedia('(min-width: 1051px)').matches;
+const sourceNote='补充表未注明样本期、计时起止点及星号含义。第 1 刊沿用表中“官网”标记，未计入样本量。请勿与首决或录用时间混算。';
+function sampleFields(id){
+ const x=observations[id];
+ if(!x)return ['—','—','—','—'];
+ return [x[0]??'官网',x[0]?x[1].toFixed(1):'433*',x[2].toFixed(1)+(x[0]?'':'*'),x[3]?.toFixed(1)??'—'];
+}
+function median(values){
+ const a=values.filter(Number.isFinite).sort((x,y)=>x-y);
+ if(!a.length)return '—';
+ return +((a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2).toFixed(2);
+}
+function figure(label,num,detail=''){
+ return `<div class="figure"><small>${label}</small><strong>${num}</strong><small>${detail}</small></div>`;
+}
+function updateSummary(){
+ const jifs=visible.map(j=>parseFloat(j.jif)).filter(Number.isFinite);
+ const first=visible.map(j=>j.days).filter(Number.isFinite);
+ const records=visible.map(j=>observations[j.id]).filter(Boolean);
+ const samples=records.filter(r=>r[0]!=null);
+ const indexes=['SCIE','ESCI（原表）','待核实'];
+ zones();
+ $('figures').innerHTML=figure('JIF 中位数',median(jifs),jifs.length+' 刊有值')+
+ figure('首决天数中位数',median(first),first.length+' 刊有天数')+
+ figure('补充时长',records.length+' 刊',samples.length+' 刊 · 样本共 '+samples.reduce((n,r)=>n+r[0],0))+
+   zoneChart('WoS 收录 · 当前 '+visible.length+' 刊',indexes,indexes.map(k=>visible.filter(j=>indexLabel(j)===k).length));
+ $('summaryCharts').hidden=!visible.length;
+ $('sampleNote').hidden=!$('sampleMode').checked;
+ document.querySelector('.sheet').classList.toggle('samples',$('sampleMode').checked);
+}
+function sampleCells(id){
+ return sampleFields(id).map((value,i)=>`<td class="extra" data-key="${['样本量','平均天数','平均月数','中位月数'][i]}">${value}</td>`).join('');
+}
+function profileButton(id){
+ return `<button type="button" class="profileBtn" data-profile="${id}" aria-haspopup="dialog" aria-label="${escaped(byId(id).name)} 统计与简介">统计与简介</button>`;
+}
+const dossier=$('dossier');
+function showProfile(id){
+ const j=byId(id);
+ if(!j)return;
+ const sc=scieIndex[id];
+ const obs=observations[id], labels=['样本量','平均天数','平均月数','中位月数'];
+ $('profileName').textContent=j.name;
+ const peers=j.route?journals.filter(x=>x.route.includes(j.route[0])):[];
+ const timing=j.duration?.replace('F','首决 ').replace('R','外审后 ').replace('A','录用 ');
+ $('profileBody').innerHTML=`
+  <div class="bio"><h3>期刊简介 · 选题参考</h3><p>${escaped(intro[id-1])}</p></div>
+  <div class="provenance"><strong>${indexLabel(j)}</strong> · ${sc?'SCIE 目录 2026-12':j.impact?.includes('ESCI')?'源自选刊参考表，未独立复核':'暂无已核实的收录记录'}
+  ${sc?`<p>ISSN　${sc[0]||'—'}　 eISSN　${sc[1]||'—'}<br>WoS 学科　${escaped(sc[2])}</p>`:''}
+  <a href="https://mjl.clarivate.com/home" target="_blank" rel="noopener noreferrer">前往 Clarivate 核对收录 ↗</a>
+  <button id="copyIndex">复制${sc?' ISSN':'刊名'}</button></div>
+  ${obs?`<div class="earlySample"><h3>补充时长统计</h3><div class="numbers four">${sampleFields(id).map((v,i)=>figure(labels[i],v)).join('')}</div>
+   ${obs[3]!=null?[2,3].map((i,k)=>`<div class="meter"><span>${k?'中位':'平均'}</span><div><i style="width:${obs[i]/24*100}%"></i></div><b>${obs[i].toFixed(1)} 月</b></div>`).join(''):''}
+   <p class="minor">${sourceNote}</p></div>`:''}
+  ${j.route?`<div class="topicLine">${[...j.route].filter(c=>topics[c]).map(c=>`<span>${topics[c]}</span>`).join('')}<span>参考层级 ${j.tier}</span></div>
+  <div class="numbers four">${figure('JIF 2025',j.jif==='-'?'—':j.jif)}${figure('JCR 2026',j.q?'Q'+j.q:'—')}${figure('中科院大类 2025',zoneText(j,0))}${figure('中科院小类 2025',zoneText(j,1))}</div>
+  <p class="minor">主方向「${topics[j.route[0]]}」共 ${peers.length} 刊，其中 ${peers.filter(p=>p.q).length} 刊列出 JIF，中位数 ${median(peers.map(p=>parseFloat(p.jif)))}。</p>
+  <h3>原表审稿时间</h3><p>${timing==='—'?'原表未列出时长':timing}</p>
+  <p class="minor">默认单位为天。均从投稿日起算，首决包含编辑直拒。不同期刊统计口径可能不同。</p>
+  <p class="${j.pause?'paused':''}">原表提醒 · ${escaped(j.desc)}</p>`:'<p>延伸阅读期刊，未列入 90 刊统计表。</p>'}
+  ${obs?'':'<p class="minor">暂无补充样本时长数据。</p>'}
+  <p class="minor">简介按选题整理。原表核查日期为 2026-12-22，投稿要求与当前收稿状态请查阅期刊页面。</p>`;
+ $('copyIndex').onclick=async e=>{
+  const term=sc?(sc[0]||sc[1]):j.name;
+  try{await navigator.clipboard.writeText(term);e.target.textContent='已复制'}catch{e.target.textContent=term}
+ };
+ $('profileActions').innerHTML=outbound(j.url,'期刊页面 ↗')+'<button id="toTrack">查稿指引</button>'+(j.route?'<button id="pickProfile">'+(picks.has(id)?'移出对比':'加入对比')+'</button>':'');
+ $('toTrack').onclick=()=>{dossier.close();if(tracker.open)trackDetail(id);else openTrack(id)};
+ if(j.route)$('pickProfile').onclick=()=>{
+  if(picks.has(id))picks.delete(id);else picks.add(id);
+  if(!picks.size)compare=false;
+  dossier.close();draw();
+ };
+ if(!dossier.open)dossier.showModal();
+ $('profileBody').scrollTop=0;
+}
+$('dismissProfile').onclick=()=>dossier.close();
+dossier.addEventListener('click',e=>{
+ const r=dossier.getBoundingClientRect();
+ if(e.target===dossier&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dossier.close();
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-profile]');
+ if(b)showProfile(Number(b.dataset.profile));
+});
+document.addEventListener('contextmenu',e=>{
+ if(e.shiftKey||e.target.closest('input,select,textarea,.trackMini,#dossier'))return;
+ const block=e.target.closest('#rows tr,.tile,.trackRow');
+ const button=block?.querySelector('[data-profile]');
+ if(!button)return;
+ e.preventDefault();button.focus({preventScroll:true});showProfile(Number(button.dataset.profile));
+});
+$('sampleMode').onchange=()=>{
+ if(!$('sampleMode').checked&&['avg','med'].includes($('order').value))$('order').value='';
+ draw();
+};
 
 function inlineTrack(j){
- return trackButton(j,j.platform==='期刊登录页'?'登录指引':j.portal?'查稿':'邮件查稿','trackMini');
+ return '<span class="journalTools">'+profileButton(j.id)+trackButton(j,j.platform==='期刊登录页'?'登录指引':j.portal?'查稿':'邮件查稿','trackMini')+'</span>';
 }
 document.querySelectorAll('#panels .panel:nth-child(2) .tile').forEach((tile,k)=>{
  tile.insertAdjacentHTML('beforeend',inlineTrack(byId(k+91)));
 });
 const optionList = (id,values)=>values.forEach(v=>$(id).add(new Option(v,v)));
 optionList('tier',['S','A','A−','B','C','D']);
-optionList('quart',['Q1','Q2','Q3','Q4','ESCI']);
-optionList('cas',['1区','2区','3区','4区']);
+optionList('quart',['Q1','Q2','Q3','Q4','缺项']);
+optionList('cas',['1区','2区','3区','4区','TOP','缺项']);
+optionList('minorZone',['1区','2区','3区','4区','缺项']);
 for(const [code,label] of [['','全部方向'],...Object.entries(topics)]){
   const b=document.createElement('button');
   b.textContent=label;
@@ -845,13 +1229,19 @@ function draw(){
   const words=$('jq').value.toLowerCase().trim().split(/\s+/);
   const tier=$('tier').value, q=$('quart').value, cas=$('cas').value, notice=$('notice').value;
   visible=journals.filter(j=>compare?picks.has(j.id):
-    (!tier||tier===j.tier)&&j.route.includes(topic)&&(!q||j.impact.includes(q))&&
-    (!cas||j.cas.startsWith(cas[0]))&&(!notice||j.pause===(notice==='only'))&&
-    words.every(w=>[j.name,j.alias,j.desc].join(' ').toLowerCase().includes(w)));
-  const sort={jif:(a,b)=>(parseFloat(b.jif)||0)-(parseFloat(a.jif)||0),
+    (!tier||tier===j.tier)&&j.route.includes(topic)&&(!q||(q==='缺项'?!j.q:'Q'+j.q===q))&&
+    (!$('indexKind').value||indexLabel(j)===$('indexKind').value)&&
+    (!$('minorZone').value||($('minorZone').value==='缺项'?!zone(j,1):zone(j,1)===$('minorZone').value[0]))&&
+    (!cas||(cas==='TOP'?j.cas.includes('TOP'):cas==='缺项'?!zone(j,0):zone(j,0)===cas[0]))&&(!notice||j.pause===(notice==='only'))&&
+    words.every(w=>[j.name,j.alias,j.desc,intro[j.id-1],...(scieIndex[j.id]||[])].join(' ').toLowerCase().includes(w)));
+  if($('sampleMode').checked&&!compare)visible=visible.filter(j=>observations[j.id]);
+  const sampleSort=k=>(a,b)=>(observations[a.id]?.[k]??Infinity)-(observations[b.id]?.[k]??Infinity);
+  const sort={avg:sampleSort(2),med:sampleSort(3),jif:(a,b)=>(parseFloat(b.jif)||0)-(parseFloat(a.jif)||0),
     days:(a,b)=>(a.days??Infinity)-(b.days??Infinity),name:(a,b)=>a.name.localeCompare(b.name)};
   if(sort[$('order').value])visible.sort(sort[$('order').value]);
   for(const b of $('routes').children)b.setAttribute('aria-pressed',String(!compare && topic===b.dataset.code));
+  $('sampleNote').textContent=sourceNote;
+  updateSummary();
   $('total').textContent=visible.length+' / 90 刊';
   $('empty').hidden=!!visible.length;
   $('export').disabled=!visible.length;
@@ -860,9 +1250,9 @@ function draw(){
     <td>${j.id} <b data-tier="${j.tier}">${j.tier}</b></td>
     <td><a href="${escaped(j.url)}" target="_blank" rel="noopener noreferrer">${escaped(j.name)}</a>${inlineTrack(j)}</td>
     <td data-key="研究方向" title="${escaped([...j.route].map(c=>topics[c]).filter(Boolean).join('、'))}">${routeText(j)}</td>
-    <td data-key="JIF / JCR">${j.impact}</td><td data-key="CAS">${j.cas}</td>
+    <td data-key="JIF / JCR · WoS">${j.impact.replace(" · ESCI","")}<small class="wos">${indexLabel(j)}</small></td><td data-key="中科院大类 / 小类">${j.cas}</td>
     <td data-key="审稿时间">${j.duration}</td>
-    <td class="${j.pause?'warning':''}">${j.pause?'原表停收 · ':''}${escaped(j.desc)}</td></tr>`).join('');
+    <td class="${j.pause?'warning':''}">${j.pause?'原表停收 · ':''}${escaped(j.desc)}</td>${sampleCells(j.id)}</tr>`).join('');
   updatePicks();
 }
 function updatePicks(){
@@ -881,12 +1271,12 @@ $('only').onclick=()=>{compare=!compare;draw()};
 $('unpick').onclick=()=>{picks.clear();compare=false;draw()};
 $('clear').onclick=()=>{
   for(const el of document.querySelectorAll('.fields input,.fields select'))el.value='';
-  topic='';compare=false;draw();
+  $('sampleMode').checked=false;topic='';compare=false;draw();
 };
-for(const id of ['jq','tier','quart','cas','notice','order'])$(id).oninput=()=>{if(id!=='order')compare=false;draw()};
+for(const id of ['jq','tier','quart','cas','minorZone','indexKind','notice','order'])$(id).oninput=()=>{if(id!=='order')compare=false;else if(['avg','med'].includes($('order').value))$('sampleMode').checked=true;draw()};
 $('export').onclick=()=>{
-  const lines=[['原表序号','参考层','刊名','方向','JIF 2025 / JCR 2026','CAS 2025','F首决 R外审后 A录用（天）','原表提醒（2026-12-22）','期刊链接'],
-    ...visible.map(j=>[j.id,j.tier,j.name,routeText(j),j.impact,j.cas,j.duration,j.desc,j.url])];
+  const lines=[['原表序号','参考层','刊名','方向','JIF 2025 / JCR 2026','CAS 2025','F首决 R外审后 A录用（天）','原表提醒（2026-12-22）','期刊链接','补充样本量或来源','补充平均天数','补充平均月数','补充中位月数','补充数据说明','期刊简介','WoS收录（SCIE 2026-12，ESCI据原表）','ISSN','eISSN','WoS学科','中科院大类2025','中科院小类2025','JCR 2026'],
+    ...visible.map(j=>[j.id,j.tier,j.name,routeText(j),j.impact,j.cas,j.duration,j.desc,j.url,...sampleFields(j.id),observations[j.id]?sourceNote:"",intro[j.id-1],indexLabel(j),...(scieIndex[j.id]||['','','']),zoneText(j,0),zoneText(j,1),j.q?'Q'+j.q:'—'])];
   const csv=lines.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
@@ -913,7 +1303,7 @@ function filterLinks(){
   results.hidden = !query;
   tabsEl.querySelectorAll('button').forEach(t => { t.classList.toggle('active', !query && t.getAttribute('aria-pressed') === 'true'); });
   results.replaceChildren();
-  const hits = entries.filter(it => [it.name, it.desc, it.url, it.alias].join(' ').toLowerCase().includes(query));
+  const hits = entries.filter(it => [it.name, it.desc, it.url, it.alias,...(scieIndex[it.id]||[])].join(' ').toLowerCase().includes(query));
   document.getElementById('matches').textContent = query ? (hits.length ? hits.length + ' 个匹配' : '未找到链接') : entries.length + ' 个链接';
   if (query) hits.forEach(it => results.appendChild(makeTile(it)));
 }
@@ -921,7 +1311,7 @@ filter.addEventListener('input', filterLinks);
 function showTab(i){
   document.body.classList.toggle('reading', i === 1);
   if (i !== 1 && location.hash === '#journals') history.replaceState(null,'',location.pathname + location.search);
-  if (i === 1 && !location.hash.startsWith('#track') && location.hash !== '#journals') history.replaceState(null,'','#journals');
+  if (i === 1 && !location.hash.startsWith('#journal-') && !location.hash.startsWith('#track') && location.hash !== '#journals') history.replaceState(null,'','#journals');
   filter.value = '';
   filterLinks();
   document.querySelectorAll('.tab').forEach((t, j) => { t.classList.toggle('active', j === i); t.setAttribute('aria-pressed', String(j === i)); });
@@ -931,9 +1321,18 @@ function showTab(i){
 let savedSection;
 try { savedSection = localStorage.getItem('acad-section'); } catch {}
 if (savedSection === '期刊官网') savedSection = '选刊指南';
-showTab(location.hash === '#journals' ? 1 : Math.max(0, tabs.findIndex(t => t.title === savedSection)));
+showTab(location.hash === '#journals' || location.hash.startsWith('#journal-') ? 1 : Math.max(0, tabs.findIndex(t => t.title === savedSection)));
 routeTrack();
+dossier.addEventListener('close',()=>{
+ if(location.hash.startsWith('#journal-'))history.replaceState(null,'',location.pathname+location.search+'#journals');
+});
 function routeTrack(){
+ const profile=location.hash.match(/^#journal-(\d+)$/);
+ if(profile&&byId(Number(profile[1]))){
+  if(tracker.open)tracker.close();
+  showTab(1);showProfile(Number(profile[1]));return true;
+ }
+ if(dossier.open)dossier.close();
  const match=location.hash.match(/^#track(?:-(\d+))?$/);
  if(!match)return false;
  const id=Number(match[1]||0);
@@ -969,7 +1368,7 @@ document.getElementById('searchForm').addEventListener('submit', e => {
 
 /* 快捷键：/ 聚焦，Esc 取消 */
 document.addEventListener('keydown', e => {
-  if (tracker.open)return;
+  if (tracker.open||dossier.open)return;
   if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
     e.preventDefault(); document.getElementById('q').focus();
   }
